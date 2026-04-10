@@ -12,6 +12,7 @@ import ExpediteursApproved from "./pages/admin/ExpediteursApproved";
 
 import Livreurs from "./pages/admin/Livreurs";
 import LivreursApproved from "./pages/admin/LivreursApproved";
+import LivreursConges from "./pages/admin/LivreursConges";
 
 import Colis from "./pages/admin/Colis";
 import ColisConfirmes from "./pages/admin/ColisConfirmes";
@@ -25,6 +26,8 @@ import ForgotPassword from "./pages/ForgotPassword";
 import ResetPassword from "./pages/ResetPassword";
 import VerifyOTP from "./pages/VerifyOTP";
 
+
+
 export default function App() {
   return (
     <BrowserRouter>
@@ -36,12 +39,14 @@ export default function App() {
         <Route path="/admin" element={<AdminLayout />}>
           <Route index element={<Navigate to="dashboard" replace />} />
           <Route path="dashboard" element={<AdminDashboard />} />
+         
 
           <Route path="expediteurs" element={<Expediteurs />} />
           <Route path="expediteurs/approuves" element={<ExpediteursApproved />} />
 
           <Route path="livreurs" element={<Livreurs />} />
           <Route path="livreurs/approuves" element={<LivreursApproved />} />
+          <Route path="livreurs/conges" element={<LivreursConges />} />
 
           <Route path="colis" element={<Colis />} />
           <Route path="colis/confirmes" element={<ColisConfirmes />} />

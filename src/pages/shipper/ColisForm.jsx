@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import colisService from "../../api/colisService";
+import ThemeToggleButton from "../../components/ThemeToggleButton.jsx";
 
 // ── Tarif livraison selon poids ────────────────────────────────────
 // 0–1 kg → 7 DT | 1–3 kg → 10 DT | 3–5 kg → 14 DT | 5–10 kg → 18 DT | >10 kg → 18 + 1.5/kg sup
@@ -53,11 +54,11 @@ function validatePhone2(phone) {
 }
 
 const STATUTS = {
-  en_attente: { label: "En attente", bg: "rgba(245,158,11,0.15)",  color: "#f59e0b", border: "rgba(245,158,11,0.35)"  },
-  en_transit: { label: "En transit", bg: "rgba(110,168,255,0.15)", color: "#7aa2ff", border: "rgba(110,168,255,0.35)" },
-  livré:      { label: "Livré",      bg: "rgba(44,203,118,0.15)",  color: "#2ccb76", border: "rgba(44,203,118,0.35)"  },
-  annulé:     { label: "Annulé",     bg: "rgba(255,95,95,0.15)",   color: "#ff5f5f", border: "rgba(255,95,95,0.35)"   },
-  retour:     { label: "Retour",     bg: "rgba(167,139,250,0.15)", color: "#a78bfa", border: "rgba(167,139,250,0.35)" },
+  en_attente: { label: "En attente", bg: "rgba(245,158,11,0.15)",  color: "var(--warning)", border: "rgba(245,158,11,0.35)"  },
+  en_transit: { label: "En transit", bg: "rgba(110,168,255,0.15)", color: "var(--accent-soft)", border: "rgba(110,168,255,0.35)" },
+  livré:      { label: "Livré",      bg: "rgba(44,203,118,0.15)",  color: "var(--success)", border: "rgba(44,203,118,0.35)"  },
+  annulé:     { label: "Annulé",     bg: "rgba(255,95,95,0.15)",   color: "var(--danger)", border: "rgba(255,95,95,0.35)"   },
+  retour:     { label: "Retour",     bg: "rgba(167,139,250,0.15)", color: "var(--violet)", border: "rgba(167,139,250,0.35)" },
 };
 
 const TAILLES = ["XS", "S", "M", "L", "XL", "XXL", "Unique"];
@@ -77,16 +78,16 @@ const INITIAL_FORM = {
 
 const inputStyle = {
   width: "100%", borderRadius: 12,
-  border: "1px solid rgba(255,255,255,.14)",
-  background: "rgba(255,255,255,.04)",
-  color: "#e8eefc", padding: "12px 12px",
+  border: "1px solid var(--border-strong)",
+  background: "var(--surface-panel-soft)",
+  color: "var(--text-primary)", padding: "12px 12px",
   outline: "none", fontSize: "0.95rem", boxSizing: "border-box",
 };
 const labelStyle   = { fontSize: 12, opacity: 0.75, marginBottom: 6, display: "block" };
-const sectionStyle = { borderRadius: 14, border: "1px solid rgba(255,255,255,.10)", background: "rgba(255,255,255,.04)", padding: 20 };
+const sectionStyle = { borderRadius: 14, border: "1px solid var(--border-soft)", background: "var(--surface-panel-soft)", padding: 20 };
 
 function errStyle(hasErr) { return { ...inputStyle, borderColor: hasErr ? "rgba(255,95,95,.55)" : "rgba(255,255,255,.14)" }; }
-function ErrMsg({ msg }) { return msg ? <div style={{ fontSize: 12, marginTop: 4, color: "#ff5f5f" }}>⚠ {msg}</div> : null; }
+function ErrMsg({ msg }) { return msg ? <div style={{ fontSize: 12, marginTop: 4, color: "var(--danger)" }}>⚠ {msg}</div> : null; }
 
 let pid = 0;
 function newProduct() { return { _id: ++pid, nom: "", quantite: 1, prix: "", taille: "Unique" }; }
@@ -237,23 +238,26 @@ export default function ColisForm() {
     } finally { setLoading(false); }
   };
 
-  if (fetchLoading) return <p style={{ textAlign: "center", marginTop: 60, color: "#e8eefc" }}>Chargement...</p>;
+  if (fetchLoading) return <p style={{ textAlign: "center", marginTop: 60, color: "var(--text-primary)" }}>Chargement...</p>;
 
   const si = STATUTS[form.statut] || STATUTS.en_attente;
 
   return (
-    <div style={{ minHeight: "100vh", background: "#070b14", color: "#e8eefc", fontFamily: "system-ui, Arial, sans-serif", paddingBottom: 40 }}>
+    <div style={{ minHeight: "100vh", background: "var(--page-bg)", color: "var(--text-primary)", fontFamily: "system-ui, Arial, sans-serif", paddingBottom: 40 }}>
 
       {/* HEADER */}
-      <header style={{ position: "sticky", top: 0, zIndex: 30, display: "flex", alignItems: "center", justifyContent: "space-between", background: "rgba(7,11,20,0.92)", borderBottom: "1px solid rgba(255,255,255,0.08)", backdropFilter: "blur(10px)", padding: "14px 28px" }}>
+      <header style={{ position: "sticky", top: 0, zIndex: 30, display: "flex", alignItems: "center", justifyContent: "space-between", background: "var(--header-bg)", borderBottom: "1px solid rgba(255,255,255,0.08)", backdropFilter: "blur(10px)", padding: "14px 28px" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
           <div style={{ width: 10, height: 10, borderRadius: "50%", background: "#7aa2ff", boxShadow: "0 0 0 6px rgba(122,162,255,0.15)" }} />
           <span style={{ fontWeight: 900 }}>🚚 MZ Logistic</span>
         </div>
-        <button type="button" onClick={() => navigate("/expediteur/dashboard")}
-          style={{ background: "rgba(255,255,255,.06)", border: "1px solid rgba(255,255,255,.10)", color: "white", borderRadius: 12, padding: "10px 16px", cursor: "pointer", fontWeight: 700 }}>
-          ← Retour
-        </button>
+        <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
+          <ThemeToggleButton compact />
+          <button type="button" onClick={() => navigate("/expediteur/dashboard")}
+            style={{ background: "var(--surface-card)", border: "1px solid var(--border-soft)", color: "var(--text-primary)", borderRadius: 12, padding: "10px 16px", cursor: "pointer", fontWeight: 700 }}>
+            ← Retour
+          </button>
+        </div>
       </header>
 
       <div style={{ maxWidth: 760, margin: "0 auto", padding: "28px 16px" }}>
@@ -277,7 +281,7 @@ export default function ColisForm() {
                   style={errStyle(errors.nom_destinataire)} />
                 <ErrMsg msg={errors.nom_destinataire} />
                 {!errors.nom_destinataire && form.nom_destinataire.trim().length >= 3 && (
-                  <div style={{ fontSize: 11, color: "#2ccb76", marginTop: 3 }}>✓ Nom valide</div>
+                  <div style={{ fontSize: 11, color: "var(--success)", marginTop: 3 }}>✓ Nom valide</div>
                 )}
               </div>
 
@@ -288,7 +292,7 @@ export default function ColisForm() {
                   style={errStyle(errors.email_destinataire)} />
                 <ErrMsg msg={errors.email_destinataire} />
                 {!errors.email_destinataire && form.email_destinataire && (
-                  <div style={{ fontSize: 11, color: "#2ccb76", marginTop: 3 }}>✓ Email valide</div>
+                  <div style={{ fontSize: 11, color: "var(--success)", marginTop: 3 }}>✓ Email valide</div>
                 )}
               </div>
 
@@ -307,7 +311,7 @@ export default function ColisForm() {
                 </div>
                 <ErrMsg msg={errors.telephone1} />
                 {!errors.telephone1 && digitsOnly(form.telephone1).length === 8 && (
-                  <div style={{ fontSize: 11, color: "#2ccb76", marginTop: 3 }}>✓ Numéro valide</div>
+                  <div style={{ fontSize: 11, color: "var(--success)", marginTop: 3 }}>✓ Numéro valide</div>
                 )}
               </div>
 
@@ -325,7 +329,7 @@ export default function ColisForm() {
                 </div>
                 <ErrMsg msg={errors.telephone2} />
                 {!errors.telephone2 && digitsOnly(form.telephone2).length === 8 && (
-                  <div style={{ fontSize: 11, color: "#2ccb76", marginTop: 3 }}>✓ Numéro valide</div>
+                  <div style={{ fontSize: 11, color: "var(--success)", marginTop: 3 }}>✓ Numéro valide</div>
                 )}
               </div>
             </div>
@@ -346,7 +350,7 @@ export default function ColisForm() {
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 16, paddingBottom: 10, borderBottom: "1px solid rgba(255,255,255,.07)" }}>
               <div style={{ fontWeight: 800 }}>🛍️ Produits</div>
               <button type="button" onClick={addProduct}
-                style={{ background: "rgba(110,168,255,.15)", border: "1px solid rgba(110,168,255,.35)", color: "#7aa2ff", borderRadius: 8, padding: "6px 14px", cursor: "pointer", fontWeight: 700, fontSize: "0.82rem" }}>
+                style={{ background: "var(--accent-bg)", border: "1px solid var(--accent-border)", color: "var(--accent-soft)", borderRadius: 8, padding: "6px 14px", cursor: "pointer", fontWeight: 700, fontSize: "0.82rem" }}>
                 + Ajouter produit
               </button>
             </div>
@@ -363,35 +367,35 @@ export default function ColisForm() {
                   <div>
                     <input value={p.nom} onChange={e => handleProduct(p._id, "nom", e.target.value)} placeholder="Ex: T-shirt"
                       style={{ ...inputStyle, padding: "9px 10px", borderColor: errors[`p_${p._id}_nom`] ? "rgba(255,95,95,.55)" : "rgba(255,255,255,.14)" }} />
-                    {errors[`p_${p._id}_nom`] && <div style={{ fontSize: 11, color: "#ff5f5f", marginTop: 2 }}>⚠ {errors[`p_${p._id}_nom`]}</div>}
+                    {errors[`p_${p._id}_nom`] && <div style={{ fontSize: 11, color: "var(--danger)", marginTop: 2 }}>⚠ {errors[`p_${p._id}_nom`]}</div>}
                   </div>
                   <div>
                     <input type="number" min="1" value={p.quantite} onChange={e => handleProduct(p._id, "quantite", e.target.value)}
                       style={{ ...inputStyle, padding: "9px 8px", textAlign: "center", borderColor: errors[`p_${p._id}_quantite`] ? "rgba(255,95,95,.55)" : "rgba(255,255,255,.14)" }} />
-                    {errors[`p_${p._id}_quantite`] && <div style={{ fontSize: 11, color: "#ff5f5f", marginTop: 2 }}>⚠ {errors[`p_${p._id}_quantite`]}</div>}
+                    {errors[`p_${p._id}_quantite`] && <div style={{ fontSize: 11, color: "var(--danger)", marginTop: 2 }}>⚠ {errors[`p_${p._id}_quantite`]}</div>}
                   </div>
                   <div>
                     <input type="number" min="0" step="0.1" value={p.prix} placeholder="0"
                       onChange={e => handleProduct(p._id, "prix", e.target.value)}
                       style={{ ...inputStyle, padding: "9px 8px", borderColor: errors[`p_${p._id}_prix`] ? "rgba(255,95,95,.55)" : "rgba(255,255,255,.14)" }} />
-                    {errors[`p_${p._id}_prix`] && <div style={{ fontSize: 11, color: "#ff5f5f", marginTop: 2 }}>⚠ {errors[`p_${p._id}_prix`]}</div>}
+                    {errors[`p_${p._id}_prix`] && <div style={{ fontSize: 11, color: "var(--danger)", marginTop: 2 }}>⚠ {errors[`p_${p._id}_prix`]}</div>}
                   </div>
                   <select value={p.taille} onChange={e => handleProduct(p._id, "taille", e.target.value)}
                     style={{ ...inputStyle, padding: "9px 6px", cursor: "pointer" }}>
-                    {TAILLES.map(t => <option key={t} value={t} style={{ background: "#0d1526" }}>{t}</option>)}
+                    {TAILLES.map(t => <option key={t} value={t} style={{ background: "var(--auth-panel-bg)" }}>{t}</option>)}
                   </select>
                   <button type="button" onClick={() => removeProduct(p._id)} disabled={products.length === 1}
-                    style={{ background: "rgba(255,95,95,.12)", border: "1px solid rgba(255,95,95,.25)", color: "#ff5f5f", borderRadius: 8, padding: "9px 0", cursor: products.length === 1 ? "not-allowed" : "pointer", opacity: products.length === 1 ? 0.35 : 1, fontWeight: 700, width: "100%" }}>
+                    style={{ background: "rgba(255,95,95,.12)", border: "1px solid rgba(255,95,95,.25)", color: "var(--danger)", borderRadius: 8, padding: "9px 0", cursor: products.length === 1 ? "not-allowed" : "pointer", opacity: products.length === 1 ? 0.35 : 1, fontWeight: 700, width: "100%" }}>
                     ✕
                   </button>
                 </div>
               ))}
             </div>
 
-            <div style={{ display: "flex", justifyContent: "flex-end", marginTop: 12, padding: "10px 14px", background: "rgba(0,0,0,.2)", borderRadius: 10, alignItems: "center", gap: 8 }}>
+            <div style={{ display: "flex", justifyContent: "flex-end", marginTop: 12, padding: "10px 14px", background: "var(--surface-inset-strong)", borderRadius: 10, alignItems: "center", gap: 8 }}>
               <span style={{ opacity: 0.6, fontSize: "0.88rem" }}>Sous-total produits :</span>
-              <strong style={{ color: "#7aa2ff", fontSize: "1.05rem" }}>{totalProduits.toFixed(2)} DT</strong>
-              {remiseOk && <span style={{ background: "rgba(44,203,118,.15)", border: "1px solid rgba(44,203,118,.35)", color: "#2ccb76", padding: "2px 8px", borderRadius: 8, fontSize: "0.72rem", fontWeight: 700 }}>🎉 Remise disponible !</span>}
+              <strong style={{ color: "var(--accent-soft)", fontSize: "1.05rem" }}>{totalProduits.toFixed(2)} DT</strong>
+              {remiseOk && <span style={{ background: "rgba(44,203,118,.15)", border: "1px solid var(--success-border)", color: "var(--success)", padding: "2px 8px", borderRadius: 8, fontSize: "0.72rem", fontWeight: 700 }}>🎉 Remise disponible !</span>}
             </div>
           </div>
 
@@ -415,8 +419,8 @@ export default function ColisForm() {
                   Frais livraison (DT)
                   <span style={{ marginLeft: 6, fontSize: "0.65rem", opacity: 0.5, fontWeight: 400 }}>calculé auto</span>
                 </label>
-                <div style={{ ...inputStyle, background: "rgba(110,168,255,.08)", border: "1px solid rgba(110,168,255,.25)", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-                  <span style={{ color: "#7aa2ff", fontWeight: 800 }}>{form.prix || "—"}</span>
+                <div style={{ ...inputStyle, background: "var(--accent-bg-soft)", border: "1px solid rgba(110,168,255,.25)", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+                  <span style={{ color: "var(--accent-soft)", fontWeight: 800 }}>{form.prix || "—"}</span>
                   <span style={{ fontSize: "0.65rem", opacity: 0.5 }}>DT</span>
                 </div>
                 {form.poids && (
@@ -431,7 +435,7 @@ export default function ColisForm() {
                 <label style={labelStyle}>
                   Remise (DT)
                   {remiseOk
-                    ? <span style={{ marginLeft: 6, background: "rgba(44,203,118,.15)", border: "1px solid rgba(44,203,118,.3)", color: "#2ccb76", padding: "1px 7px", borderRadius: 8, fontSize: "0.66rem", fontWeight: 700 }}>✓ Éligible</span>
+                    ? <span style={{ marginLeft: 6, background: "rgba(44,203,118,.15)", border: "1px solid rgba(44,203,118,.3)", color: "var(--success)", padding: "1px 7px", borderRadius: 8, fontSize: "0.66rem", fontWeight: 700 }}>✓ Éligible</span>
                     : <span style={{ marginLeft: 6, opacity: 0.4, fontSize: "0.68rem" }}>≥ {SEUIL} DT requis</span>
                   }
                 </label>
@@ -471,7 +475,7 @@ export default function ColisForm() {
                     background: (remiseOk && form.appliquerRemise) ? "rgba(44,203,118,.06)" : "rgba(255,255,255,.02)",
                   }} />
                 {remiseOk && form.appliquerRemise && prixFree > 0 && (
-                  <span style={{ fontSize: "0.7rem", color: "#2ccb76", marginTop: 4, display: "block" }}>−{prixFree.toFixed(2)} DT appliqué</span>
+                  <span style={{ fontSize: "0.7rem", color: "var(--success)", marginTop: 4, display: "block" }}>−{prixFree.toFixed(2)} DT appliqué</span>
                 )}
                 {!remiseOk && (
                   <span style={{ fontSize: "0.7rem", opacity: 0.4, marginTop: 4, display: "block" }}>Atteignez {SEUIL} DT en produits</span>
@@ -489,22 +493,22 @@ export default function ColisForm() {
             </div>
 
             {/* Récap total final */}
-            <div style={{ marginTop: 14, padding: "14px 18px", borderRadius: 12, background: "rgba(0,0,0,.25)", border: "1px solid rgba(255,255,255,.08)", display: "grid", gridTemplateColumns: "1fr 1fr 1fr 1fr", gap: 12 }}>
+            <div style={{ marginTop: 14, padding: "14px 18px", borderRadius: 12, background: "var(--surface-deep)", border: "1px solid var(--border-subtle)", display: "grid", gridTemplateColumns: "1fr 1fr 1fr 1fr", gap: 12 }}>
               <div style={{ textAlign: "center" }}>
                 <div style={{ fontSize: "0.7rem", opacity: 0.5, marginBottom: 4 }}>Produits</div>
-                <div style={{ fontWeight: 800, color: "#7aa2ff" }}>{totalProduits.toFixed(2)} DT</div>
+                <div style={{ fontWeight: 800, color: "var(--accent-soft)" }}>{totalProduits.toFixed(2)} DT</div>
               </div>
               <div style={{ textAlign: "center" }}>
                 <div style={{ fontSize: "0.7rem", opacity: 0.5, marginBottom: 4 }}>+ Livraison</div>
-                <div style={{ fontWeight: 800, color: "#f59e0b" }}>{prixLivraison.toFixed(2)} DT</div>
+                <div style={{ fontWeight: 800, color: "var(--warning)" }}>{prixLivraison.toFixed(2)} DT</div>
               </div>
               <div style={{ textAlign: "center" }}>
                 <div style={{ fontSize: "0.7rem", opacity: 0.5, marginBottom: 4 }}>− Remise</div>
-                <div style={{ fontWeight: 800, color: "#ff5f5f" }}>{prixFree.toFixed(2)} DT</div>
+                <div style={{ fontWeight: 800, color: "var(--danger)" }}>{prixFree.toFixed(2)} DT</div>
               </div>
               <div style={{ textAlign: "center", borderLeft: "1px solid rgba(255,255,255,.08)", paddingLeft: 12 }}>
                 <div style={{ fontSize: "0.7rem", opacity: 0.5, marginBottom: 4 }}>= Total</div>
-                <div style={{ fontWeight: 900, fontSize: "1.1rem", color: "#2ccb76" }}>{prixTotalFinal.toFixed(2)} DT</div>
+                <div style={{ fontWeight: 900, fontSize: "1.1rem", color: "var(--success)" }}>{prixTotalFinal.toFixed(2)} DT</div>
               </div>
             </div>
           </div>
@@ -512,11 +516,11 @@ export default function ColisForm() {
           {/* ── ACTIONS ── */}
           <div style={{ display: "flex", gap: 12, justifyContent: "flex-end" }}>
             <button type="button" onClick={() => navigate("/expediteur/dashboard")}
-              style={{ padding: "12px 24px", border: "1px solid rgba(255,255,255,.14)", borderRadius: 12, background: "rgba(255,255,255,.06)", color: "#e8eefc", cursor: "pointer", fontWeight: 700 }}>
+              style={{ padding: "12px 24px", border: "1px solid var(--border-strong)", borderRadius: 12, background: "var(--surface-card)", color: "var(--text-primary)", cursor: "pointer", fontWeight: 700 }}>
               Annuler
             </button>
             <button type="submit" disabled={loading}
-              style={{ padding: "12px 28px", border: "1px solid rgba(110,168,255,.35)", borderRadius: 12, background: "rgba(110,168,255,.15)", color: "white", cursor: "pointer", fontWeight: 800, opacity: loading ? 0.7 : 1 }}>
+              style={{ padding: "12px 28px", border: "1px solid var(--accent-border)", borderRadius: 12, background: "var(--accent-bg)", color: "var(--text-primary)", cursor: "pointer", fontWeight: 800, opacity: loading ? 0.7 : 1 }}>
               {loading ? "Enregistrement..." : isEdit ? "✓ Enregistrer les modifications" : "✓ Créer le colis"}
             </button>
           </div>

@@ -67,7 +67,7 @@ export default function ExpediteursApproved() {
           flexWrap: "wrap",
           padding: 14,
           borderRadius: 18,
-          border: "1px solid rgba(255,255,255,.10)",
+          border: "1px solid var(--border-soft)",
           background:
             "radial-gradient(900px 280px at 85% -30%, rgba(44,203,118,.22), transparent 60%), rgba(255,255,255,.04)",
         }}
@@ -89,9 +89,9 @@ export default function ExpediteursApproved() {
               borderRadius: 14,
               padding: "10px 14px",
               fontWeight: 900,
-              border: "1px solid rgba(255,255,255,.14)",
-              background: "rgba(255,255,255,.06)",
-              color: "white",
+              border: "1px solid var(--border-strong)",
+              background: "var(--surface-card)",
+              color: "var(--text-primary)",
               cursor: "pointer",
             }}
           >
@@ -106,9 +106,9 @@ export default function ExpediteursApproved() {
               borderRadius: 14,
               padding: "10px 14px",
               fontWeight: 900,
-              border: "1px solid rgba(255,255,255,.14)",
-              background: "rgba(255,255,255,.06)",
-              color: "white",
+              border: "1px solid var(--border-strong)",
+              background: "var(--surface-card)",
+              color: "var(--text-primary)",
               cursor: loading ? "not-allowed" : "pointer",
               opacity: loading ? 0.7 : 1,
             }}
@@ -126,9 +126,9 @@ export default function ExpediteursApproved() {
           style={{
             flex: "1 1 320px",
             borderRadius: 14,
-            border: "1px solid rgba(255,255,255,.10)",
-            background: "rgba(255,255,255,.04)",
-            color: "white",
+            border: "1px solid var(--border-soft)",
+            background: "var(--surface-panel-soft)",
+            color: "var(--text-primary)",
             padding: "12px 12px",
             outline: "none",
           }}
@@ -136,8 +136,8 @@ export default function ExpediteursApproved() {
         <div
           style={{
             borderRadius: 999,
-            border: "1px solid rgba(255,255,255,.12)",
-            background: "rgba(255,255,255,.06)",
+            border: "1px solid var(--border-soft)",
+            background: "var(--surface-card)",
             padding: "8px 12px",
             fontWeight: 900,
             opacity: 0.9,
@@ -153,8 +153,8 @@ export default function ExpediteursApproved() {
             marginTop: 12,
             padding: 12,
             borderRadius: 16,
-            border: "1px solid rgba(255,92,119,.35)",
-            background: "rgba(255,92,119,.08)",
+            border: "1px solid var(--danger-border)",
+            background: "var(--danger-bg)",
           }}
         >
           <div style={{ fontWeight: 800 }}>{msg}</div>
@@ -169,8 +169,8 @@ export default function ExpediteursApproved() {
             style={{
               padding: 16,
               borderRadius: 18,
-              border: "1px solid rgba(255,255,255,.10)",
-              background: "rgba(255,255,255,.04)",
+              border: "1px solid var(--border-soft)",
+              background: "var(--surface-panel-soft)",
               opacity: 0.9,
             }}
           >
@@ -183,10 +183,10 @@ export default function ExpediteursApproved() {
                 key={u.id}
                 style={{
                   borderRadius: 18,
-                  border: "1px solid rgba(255,255,255,.10)",
-                  background: "linear-gradient(180deg, rgba(255,255,255,.06), rgba(0,0,0,.18))",
+                  border: "1px solid var(--border-soft)",
+                  background: "linear-gradient(180deg, var(--surface-card), var(--surface-inset))",
                   padding: 14,
-                  boxShadow: "0 18px 50px rgba(0,0,0,.35)",
+                  boxShadow: "var(--shadow-soft)",
                   display: "grid",
                   gridTemplateColumns: "1fr auto",
                   gap: 14,
@@ -202,8 +202,8 @@ export default function ExpediteursApproved() {
                         fontWeight: 950,
                         padding: "6px 10px",
                         borderRadius: 999,
-                        border: "1px solid rgba(44,203,118,.35)",
-                        background: "rgba(44,203,118,.12)",
+                        border: "1px solid var(--success-border)",
+                        background: "var(--success-bg)",
                         opacity: 0.95,
                       }}
                     >
@@ -229,9 +229,9 @@ export default function ExpediteursApproved() {
                     onClick={() => remove(u.id)}
                     style={{
                       borderRadius: 14,
-                      border: "1px solid rgba(255,95,95,.35)",
+                      border: "1px solid var(--danger-border)",
                       background: "rgba(255,95,95,.12)",
-                      color: "white",
+                      color: "var(--text-primary)",
                       padding: "10px 14px",
                       fontWeight: 950,
                       cursor: "pointer",

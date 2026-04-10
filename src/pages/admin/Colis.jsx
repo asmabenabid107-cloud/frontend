@@ -2,11 +2,11 @@ import { useEffect, useState } from "react";
 import { api } from "../../api/client.js";
 
 const STATUS_STYLES = {
-  en_attente: { label: "En attente", color: "#f59e0b", bg: "rgba(245,158,11,0.15)", border: "rgba(245,158,11,0.35)" },
-  en_transit: { label: "En transit", color: "#7aa2ff", bg: "rgba(110,168,255,0.15)", border: "rgba(110,168,255,0.35)" },
-  livré: { label: "Livré", color: "#2ccb76", bg: "rgba(44,203,118,0.15)", border: "rgba(44,203,118,0.35)" },
-  annulé: { label: "Annulé", color: "#ff5f5f", bg: "rgba(255,95,95,0.15)", border: "rgba(255,95,95,0.35)" },
-  retour: { label: "Retour", color: "#a78bfa", bg: "rgba(167,139,250,0.15)", border: "rgba(167,139,250,0.35)" },
+  en_attente: { label: "En attente", color: "var(--warning)", bg: "rgba(245,158,11,0.15)", border: "rgba(245,158,11,0.35)" },
+  en_transit: { label: "En transit", color: "var(--accent-soft)", bg: "rgba(110,168,255,0.15)", border: "rgba(110,168,255,0.35)" },
+  livré: { label: "Livré", color: "var(--success)", bg: "rgba(44,203,118,0.15)", border: "rgba(44,203,118,0.35)" },
+  annulé: { label: "Annulé", color: "var(--danger)", bg: "rgba(255,95,95,0.15)", border: "rgba(255,95,95,0.35)" },
+  retour: { label: "Retour", color: "var(--violet)", bg: "rgba(167,139,250,0.15)", border: "rgba(167,139,250,0.35)" },
 };
 
 const TABS = [
@@ -106,7 +106,7 @@ export default function AdminColis() {
   const pendingCount = countBy("pending");
 
   return (
-    <div style={{ padding: "24px 28px", fontFamily: "system-ui, Arial, sans-serif", color: "#e8eefc", minHeight: "100vh" }}>
+    <div style={{ padding: "24px 28px", fontFamily: "system-ui, Arial, sans-serif", color: "var(--text-primary)", minHeight: "100vh" }}>
       {toast && (
         <div
           style={{
@@ -137,9 +137,9 @@ export default function AdminColis() {
         <button
           onClick={loadColis}
           style={{
-            background: "rgba(110,168,255,.15)",
-            border: "1px solid rgba(110,168,255,.35)",
-            color: "#7aa2ff",
+            background: "var(--accent-bg)",
+            border: "1px solid var(--accent-border)",
+            color: "var(--accent-soft)",
             borderRadius: 10,
             padding: "10px 18px",
             cursor: "pointer",
@@ -158,7 +158,7 @@ export default function AdminColis() {
             borderRadius: 12,
             background: "rgba(245,158,11,0.10)",
             border: "1px solid rgba(245,158,11,0.4)",
-            color: "#f59e0b",
+            color: "var(--warning)",
             fontWeight: 700,
             display: "flex",
             alignItems: "center",
@@ -172,7 +172,7 @@ export default function AdminColis() {
               marginLeft: "auto",
               background: "rgba(245,158,11,.2)",
               border: "1px solid rgba(245,158,11,.4)",
-              color: "#f59e0b",
+              color: "var(--warning)",
               borderRadius: 8,
               padding: "6px 14px",
               cursor: "pointer",
@@ -218,9 +218,9 @@ export default function AdminColis() {
           width: "100%",
           maxWidth: 500,
           borderRadius: 10,
-          border: "1px solid rgba(255,255,255,.14)",
-          background: "rgba(255,255,255,.04)",
-          color: "#e8eefc",
+          border: "1px solid var(--border-strong)",
+          background: "var(--surface-panel-soft)",
+          color: "var(--text-primary)",
           padding: "10px 14px",
           outline: "none",
           fontSize: "0.9rem",
@@ -255,13 +255,13 @@ export default function AdminColis() {
                 <div style={{ display: "flex", alignItems: "center", gap: 14, padding: "14px 18px", flexWrap: "wrap" }}>
                   <button
                     onClick={() => toggleExpand(colis.id)}
-                    style={{ background: "none", border: "none", color: "#7aa2ff", cursor: "pointer", fontSize: "1rem", padding: 0, minWidth: 20 }}
+                    style={{ background: "none", border: "none", color: "var(--accent-soft)", cursor: "pointer", fontSize: "1rem", padding: 0, minWidth: 20 }}
                   >
                     {isOpen ? "▼" : "▶"}
                   </button>
 
                   <div style={{ minWidth: 170 }}>
-                    <div style={{ fontFamily: "monospace", color: "#7aa2ff", fontWeight: 800, fontSize: "0.88rem" }}>
+                    <div style={{ fontFamily: "monospace", color: "var(--accent-soft)", fontWeight: 800, fontSize: "0.88rem" }}>
                       #{colis.numero_suivi}
                     </div>
                     <span
@@ -303,7 +303,7 @@ export default function AdminColis() {
                           fontSize: "0.82rem",
                           background: "rgba(44,203,118,.15)",
                           border: "1px solid rgba(44,203,118,.4)",
-                          color: "#2ccb76",
+                          color: "var(--success)",
                           opacity: actionLoading === colis.id + "_approve" ? 0.6 : 1,
                         }}
                       >
@@ -321,7 +321,7 @@ export default function AdminColis() {
                           fontSize: "0.82rem",
                           background: "rgba(255,95,95,.15)",
                           border: "1px solid rgba(255,95,95,.4)",
-                          color: "#ff5f5f",
+                          color: "var(--danger)",
                           opacity: actionLoading === colis.id + "_reject" ? 0.6 : 1,
                         }}
                       >
@@ -345,7 +345,7 @@ export default function AdminColis() {
                 </div>
 
                 {isOpen && (
-                  <div style={{ borderTop: "1px solid rgba(255,255,255,.07)", padding: "16px 20px", background: "rgba(0,0,0,.2)" }}>
+                  <div style={{ borderTop: "1px solid var(--border-subtle)", padding: "16px 20px", background: "var(--surface-inset-strong)" }}>
                     <div style={{ opacity: 0.85, fontSize: "0.9rem" }}>
                       Poids: {colis.poids} kg | Prix: {colis.prix} DT
                     </div>

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import ThemeToggleButton from "../components/ThemeToggleButton.jsx";
 
 export default function Home() {
   const navigate = useNavigate();
@@ -103,7 +104,9 @@ export default function Home() {
           </button>
         </nav>
 
-        <div className="navActions" />
+        <div className="navActions">
+          <ThemeToggleButton compact />
+        </div>
       </header>
 
       {/* HERO */}
@@ -267,3 +270,4 @@ export default function Home() {
     </div>
   );
 }
+

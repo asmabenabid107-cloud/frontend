@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import "../App.css";
+import { api } from "../api/client.js";
 import PasswordInput from "./PasswordInput";
+import ThemeToggleButton from "../components/ThemeToggleButton.jsx";
+import "../App.css";
 
-const ResetPassword = () => {
+export default function ResetPassword() {
   const [searchParams] = useSearchParams();
   const email = searchParams.get("email");
   const otpCode = searchParams.get("otp");
@@ -16,7 +18,7 @@ const ResetPassword = () => {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const handleSubmit = async (e) => {
+  async function handleSubmit(e) {
     e.preventDefault();
     setError("");
 
@@ -25,56 +27,76 @@ const ResetPassword = () => {
       return;
     }
     if (formData.newPassword.length < 6) {
-      setError("Le mot de passe doit contenir au moins 6 caractères.");
+      setError("Le mot de passe doit contenir au moins 6 caracteres.");
       return;
     }
 
     setLoading(true);
     try {
-      const response = await fetch("http://127.0.0.1:8000/auth/reset-password", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          email: email,
-          otp_code: otpCode,
-          new_password: formData.newPassword,
-        }),
+      await api.post("/auth/reset-password", {
+        email,
+        otp_code: otpCode,
+        new_password: formData.newPassword,
       });
-
-      const data = await response.json();
-
-      if (response.ok) {
-        alert("Mot de passe réinitialisé avec succès !");
-        navigate("/expediteur/login");
-      } else {
-        setError(data.detail || "Erreur lors de la réinitialisation");
-      }
+      alert("Mot de passe reinitialise avec succes !");
+      navigate("/expediteur/login");
     } catch (err) {
-      setError("Erreur lors de la réinitialisation. Veuillez réessayer.");
+      setError(
+        err?.response?.data?.detail ||
+          "Erreur lors de la reinitialisation. Veuillez reessayer.",
+      );
     } finally {
       setLoading(false);
     }
-  };
+  }
 
   return (
-    <div style={{ minHeight: "100vh", display: "grid", placeItems: "center", padding: 24 }}>
+    <div
+      style={{ minHeight: "100vh", display: "grid", placeItems: "center", padding: 24 }}
+    >
       <div
         style={{
           width: "min(520px, 92vw)",
-          background: "rgba(15,23,51,.85)",
-          border: "1px solid rgba(255,255,255,.08)",
+          background: "var(--auth-panel-bg)",
+          border: "1px solid var(--border-subtle)",
           borderRadius: 16,
           padding: 18,
         }}
       >
-        <div style={{ fontSize: 22, fontWeight: 800 }}>Nouveau mot de passe</div>
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            gap: 12,
+            alignItems: "center",
+          }}
+        >
+          <div style={{ fontSize: 22, fontWeight: 800 }}>Nouveau mot de passe</div>
+          <ThemeToggleButton compact />
+        </div>
 
-        <form onSubmit={handleSubmit} style={{ display: "grid", gap: 12, marginTop: 14 }}>
-          {error && <div style={{ border: "1px solid red", padding: 10 }}>{error}</div>}
+        <form
+          onSubmit={handleSubmit}
+          style={{ display: "grid", gap: 12, marginTop: 14 }}
+        >
+          {error && (
+            <div
+              style={{
+                borderRadius: 12,
+                border: "1px solid var(--danger-border)",
+                background: "var(--surface-panel-soft)",
+                padding: 10,
+              }}
+            >
+              {error}
+            </div>
+          )}
 
           <PasswordInput
             value={formData.newPassword}
-            onChange={(e) => setFormData({ ...formData, newPassword: e.target.value })}
+            onChange={(e) =>
+              setFormData({ ...formData, newPassword: e.target.value })
+            }
             placeholder="Nouveau mot de passe"
             required
             disabled={loading}
@@ -83,7 +105,9 @@ const ResetPassword = () => {
 
           <PasswordInput
             value={formData.confirmPassword}
-            onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
+            onChange={(e) =>
+              setFormData({ ...formData, confirmPassword: e.target.value })
+            }
             placeholder="Confirmer mot de passe"
             required
             disabled={loading}
@@ -96,20 +120,18 @@ const ResetPassword = () => {
             style={{
               borderRadius: 12,
               padding: 12,
-              background: "rgba(110,168,255,.15)",
-              border: "1px solid rgba(110,168,255,.35)",
-              color: "white",
+              background: "var(--accent-bg)",
+              border: "1px solid var(--accent-border)",
+              color: "var(--text-primary)",
               fontWeight: 800,
               opacity: loading ? 0.7 : 1,
               cursor: loading ? "not-allowed" : "pointer",
             }}
           >
-            {loading ? "Réinitialisation..." : "Réinitialiser"}
+            {loading ? "Reinitialisation..." : "Reinitialiser"}
           </button>
         </form>
       </div>
     </div>
   );
-};
-
-export default ResetPassword;
+}

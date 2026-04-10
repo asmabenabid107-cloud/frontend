@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { api } from "../api/client.js";
 import PasswordInput from "./PasswordInput";
+import ThemeToggleButton from "../components/ThemeToggleButton.jsx";
 
 export default function ShipperRegister() {
   const navigate = useNavigate();
@@ -82,8 +83,8 @@ export default function ShipperRegister() {
       <div
         style={{
           width: "min(520px, 92vw)",
-          background: "rgba(15,23,51,.85)",
-          border: "1px solid rgba(255,255,255,.08)",
+          background: "var(--auth-panel-bg)",
+          border: "1px solid var(--border-subtle)",
           borderRadius: 16,
           padding: 18,
         }}
@@ -96,22 +97,25 @@ export default function ShipperRegister() {
             </div>
           </div>
 
-          <button
-            onClick={() => navigate("/")}
-            style={{
-              background: "rgba(255,255,255,.06)",
-              border: "1px solid rgba(255,255,255,.10)",
-              color: "white",
-              borderRadius: 12,
-              padding: "10px 12px",
-              cursor: "pointer",
-              fontWeight: 700,
-              height: 42,
-            }}
-            type="button"
-          >
-            Accueil
-          </button>
+          <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+            <ThemeToggleButton compact />
+            <button
+              onClick={() => navigate("/")}
+              style={{
+                background: "var(--surface-card)",
+                border: "1px solid var(--border-soft)",
+                color: "var(--text-primary)",
+                borderRadius: 12,
+                padding: "10px 12px",
+                cursor: "pointer",
+                fontWeight: 700,
+                height: 42,
+              }}
+              type="button"
+            >
+              Accueil
+            </button>
+          </div>
         </div>
 
         <form onSubmit={onSubmit} style={{ display: "grid", gap: 12, marginTop: 14 }}>
@@ -126,9 +130,9 @@ export default function ShipperRegister() {
               style={{
                 width: "100%",
                 borderRadius: 12,
-                border: "1px solid rgba(255,255,255,.10)",
-                background: "rgba(255,255,255,.04)",
-                color: "white",
+                border: "1px solid var(--border-soft)",
+                background: "var(--surface-panel-soft)",
+                color: "var(--text-primary)",
                 padding: "12px 12px",
                 outline: "none",
               }}
@@ -147,9 +151,9 @@ export default function ShipperRegister() {
               style={{
                 width: "100%",
                 borderRadius: 12,
-                border: "1px solid rgba(255,255,255,.10)",
-                background: "rgba(255,255,255,.04)",
-                color: "white",
+                border: "1px solid var(--border-soft)",
+                background: "var(--surface-panel-soft)",
+                color: "var(--text-primary)",
                 padding: "12px 12px",
                 outline: "none",
               }}
@@ -169,9 +173,9 @@ export default function ShipperRegister() {
               style={{
                 width: "100%",
                 borderRadius: 12,
-                border: "1px solid rgba(255,255,255,.10)",
-                background: "rgba(255,255,255,.04)",
-                color: "white",
+                border: "1px solid var(--border-soft)",
+                background: "var(--surface-panel-soft)",
+                color: "var(--text-primary)",
                 padding: "12px 12px",
                 outline: "none",
               }}
@@ -195,9 +199,9 @@ export default function ShipperRegister() {
             style={{
               width: "100%",
               borderRadius: 12,
-              border: "1px solid rgba(110,168,255,.35)",
-              background: "rgba(110,168,255,.15)",
-              color: "white",
+              border: "1px solid var(--accent-border)",
+              background: "var(--accent-bg)",
+              color: "var(--text-primary)",
               padding: "12px 14px",
               cursor: "pointer",
               fontWeight: 800,
@@ -212,8 +216,8 @@ export default function ShipperRegister() {
             <div
               style={{
                 borderRadius: 12,
-                border: "1px solid rgba(255,92,119,.35)",
-                background: "rgba(255,255,255,.04)",
+                border: "1px solid var(--danger-border)",
+                background: "var(--surface-panel-soft)",
                 padding: "10px 12px",
                 fontSize: 13,
               }}
@@ -229,9 +233,9 @@ export default function ShipperRegister() {
             style={{
               width: "100%",
               borderRadius: 12,
-              border: "1px solid rgba(255,255,255,.10)",
-              background: "rgba(255,255,255,.06)",
-              color: "white",
+              border: "1px solid var(--border-soft)",
+              background: "var(--surface-card)",
+              color: "var(--text-primary)",
               padding: "12px 14px",
               cursor: "pointer",
               fontWeight: 800,

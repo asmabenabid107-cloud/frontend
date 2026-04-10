@@ -66,7 +66,7 @@ export default function Expediteurs() {
           flexWrap: "wrap",
           padding: 14,
           borderRadius: 18,
-          border: "1px solid rgba(255,255,255,.10)",
+          border: "1px solid var(--border-soft)",
           background:
             "radial-gradient(900px 280px at 85% -30%, rgba(45,91,255,.25), transparent 60%), rgba(255,255,255,.04)",
         }}
@@ -87,9 +87,9 @@ export default function Expediteurs() {
       borderRadius: 14,
       padding: "10px 14px",
       fontWeight: 900,
-      border: "1px solid rgba(44,203,118,.35)",
-      background: "rgba(44,203,118,.12)",
-      color: "white",
+      border: "1px solid var(--success-border)",
+      background: "var(--success-bg)",
+      color: "var(--text-primary)",
       cursor: "pointer",
     }}
     type="button"
@@ -104,9 +104,9 @@ export default function Expediteurs() {
       borderRadius: 14,
       padding: "10px 14px",
       fontWeight: 900,
-      border: "1px solid rgba(255,255,255,.14)",
-      background: "rgba(255,255,255,.06)",
-      color: "white",
+      border: "1px solid var(--border-strong)",
+      background: "var(--surface-card)",
+      color: "var(--text-primary)",
       cursor: loading ? "not-allowed" : "pointer",
       opacity: loading ? 0.7 : 1,
     }}
@@ -124,8 +124,8 @@ export default function Expediteurs() {
             marginTop: 12,
             padding: 12,
             borderRadius: 16,
-            border: "1px solid rgba(255,92,119,.35)",
-            background: "rgba(255,92,119,.08)",
+            border: "1px solid var(--danger-border)",
+            background: "var(--danger-bg)",
           }}
         >
           <div style={{ fontWeight: 800 }}>{msg}</div>
@@ -134,15 +134,15 @@ export default function Expediteurs() {
             <div style={{ marginTop: 10 }}>
               <button
                 onClick={() => {
-                  localStorage.removeItem("access_token");
+                  localStorage.removeItem("admin_access_token");
                   navigate("/admin/login");
                 }}
                 style={{
                   borderRadius: 12,
                   padding: "10px 12px",
-                  border: "1px solid rgba(255,255,255,.14)",
-                  background: "rgba(255,255,255,.06)",
-                  color: "white",
+                  border: "1px solid var(--border-strong)",
+                  background: "var(--surface-card)",
+                  color: "var(--text-primary)",
                   cursor: "pointer",
                   fontWeight: 900,
                 }}
@@ -163,8 +163,8 @@ export default function Expediteurs() {
                 key={i}
                 style={{
                   borderRadius: 18,
-                  border: "1px solid rgba(255,255,255,.10)",
-                  background: "rgba(255,255,255,.04)",
+                  border: "1px solid var(--border-soft)",
+                  background: "var(--surface-panel-soft)",
                   padding: 14,
                 }}
               >
@@ -181,8 +181,8 @@ export default function Expediteurs() {
             style={{
               padding: 16,
               borderRadius: 18,
-              border: "1px solid rgba(255,255,255,.10)",
-              background: "rgba(255,255,255,.04)",
+              border: "1px solid var(--border-soft)",
+              background: "var(--surface-panel-soft)",
               opacity: 0.9,
             }}
           >
@@ -195,11 +195,11 @@ export default function Expediteurs() {
                 key={u.id}
                 style={{
                   borderRadius: 18,
-                  border: "1px solid rgba(255,255,255,.10)",
+                  border: "1px solid var(--border-soft)",
                   background:
                     "linear-gradient(180deg, rgba(255,255,255,.06), rgba(0,0,0,.18))",
                   padding: 14,
-                  boxShadow: "0 18px 50px rgba(0,0,0,.35)",
+                  boxShadow: "var(--shadow-soft)",
                   display: "grid",
                   gridTemplateColumns: "1fr auto",
                   gap: 14,
@@ -217,8 +217,8 @@ export default function Expediteurs() {
                         fontWeight: 900,
                         padding: "6px 10px",
                         borderRadius: 999,
-                        border: "1px solid rgba(255,255,255,.14)",
-                        background: "rgba(255,255,255,.06)",
+                        border: "1px solid var(--border-strong)",
+                        background: "var(--surface-card)",
                         opacity: 0.92,
                       }}
                     >
@@ -244,9 +244,9 @@ export default function Expediteurs() {
                     onClick={() => approve(u.id)}
                     style={{
                       borderRadius: 14,
-                      border: "1px solid rgba(44,203,118,.35)",
-                      background: "rgba(44,203,118,.12)",
-                      color: "white",
+                      border: "1px solid var(--success-border)",
+                      background: "var(--success-bg)",
+                      color: "var(--text-primary)",
                       padding: "10px 14px",
                       fontWeight: 950,
                       cursor: "pointer",
@@ -260,9 +260,9 @@ export default function Expediteurs() {
                     onClick={() => remove(u.id)}
                     style={{
                       borderRadius: 14,
-                      border: "1px solid rgba(255,95,95,.35)",
+                      border: "1px solid var(--danger-border)",
                       background: "rgba(255,95,95,.12)",
-                      color: "white",
+                      color: "var(--text-primary)",
                       padding: "10px 14px",
                       fontWeight: 950,
                       cursor: "pointer",
@@ -280,3 +280,4 @@ export default function Expediteurs() {
     </div>
   );
 }
+

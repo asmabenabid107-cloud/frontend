@@ -32,7 +32,7 @@ export default function Dashboard() {
       ["en_transit", "En transit"],
       ["livré", "Livré"],
       ["annulé", "Annulé"],
-      ["retoure", "Retoure"],
+      ["retour", "Retour"],
       ["inconnu", "Inconnu"],
     ],
     []
@@ -54,7 +54,7 @@ export default function Dashboard() {
           x.key === "en_transit" ||
           x.key === "livré" ||
           x.key === "annulé" ||
-          x.key === "retoure"
+          x.key === "retour"
       );
   }, [parcelsByStatus, parcelsTotal, statusOrder]);
 

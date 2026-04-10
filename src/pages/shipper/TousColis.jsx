@@ -1,13 +1,14 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import colisService from "../../api/colisService";
+import ThemeToggleButton from "../../components/ThemeToggleButton.jsx";
 
 const STATUS_LABELS = {
-  en_attente: { label: "En attente", color: "#f59e0b", bg: "rgba(245,158,11,0.15)",  border: "rgba(245,158,11,0.35)"  },
-  en_transit:  { label: "En transit", color: "#7aa2ff", bg: "rgba(110,168,255,0.15)", border: "rgba(110,168,255,0.35)" },
-  livré:       { label: "Livré",      color: "#2ccb76", bg: "rgba(44,203,118,0.15)",  border: "rgba(44,203,118,0.35)"  },
-  annulé:      { label: "Annulé",     color: "#ff5f5f", bg: "rgba(255,95,95,0.15)",   border: "rgba(255,95,95,0.35)"   },
-  retour:      { label: "Retour",      color: "#a78bfa", bg: "rgba(167,139,250,0.15)", border: "rgba(167,139,250,0.35)" },
+  en_attente: { label: "En attente", color: "var(--warning)", bg: "rgba(245,158,11,0.15)",  border: "rgba(245,158,11,0.35)"  },
+  en_transit:  { label: "En transit", color: "var(--accent-soft)", bg: "rgba(110,168,255,0.15)", border: "rgba(110,168,255,0.35)" },
+  livré:       { label: "Livré",      color: "var(--success)", bg: "rgba(44,203,118,0.15)",  border: "rgba(44,203,118,0.35)"  },
+  annulé:      { label: "Annulé",     color: "var(--danger)", bg: "rgba(255,95,95,0.15)",   border: "rgba(255,95,95,0.35)"   },
+  retour:      { label: "Retour",      color: "var(--violet)", bg: "rgba(167,139,250,0.15)", border: "rgba(167,139,250,0.35)" },
 };
 
 export default function TousColis() {
@@ -52,10 +53,10 @@ export default function TousColis() {
   });
 
   return (
-    <div style={{ minHeight: "100vh", background: "#070b14", color: "#e8eefc", fontFamily: "system-ui, Arial, sans-serif" }}>
+    <div style={{ minHeight: "100vh", background: "var(--page-bg)", color: "var(--text-primary)", fontFamily: "system-ui, Arial, sans-serif" }}>
 
       {/* HEADER */}
-      <header style={{ position: "sticky", top: 0, zIndex: 30, display: "flex", alignItems: "center", justifyContent: "space-between", background: "rgba(7,11,20,0.92)", borderBottom: "1px solid rgba(255,255,255,0.08)", backdropFilter: "blur(10px)", padding: "14px 28px" }}>
+      <header style={{ position: "sticky", top: 0, zIndex: 30, display: "flex", alignItems: "center", justifyContent: "space-between", background: "var(--header-bg)", borderBottom: "1px solid rgba(255,255,255,0.08)", backdropFilter: "blur(10px)", padding: "14px 28px" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
           <div style={{ width: 10, height: 10, borderRadius: "50%", background: "#7aa2ff", boxShadow: "0 0 0 6px rgba(122,162,255,0.15)" }} />
           <span style={{ fontWeight: 900 }}>🚚 MZ Logistic</span>
@@ -63,12 +64,13 @@ export default function TousColis() {
           <span style={{ opacity: 0.7, fontSize: "0.9rem" }}>Mes colis</span>
         </div>
         <div style={{ display: "flex", gap: 10 }}>
+          <ThemeToggleButton compact />
           <button onClick={() => navigate("/expediteur/colis/nouveau")}
-            style={{ background: "rgba(110,168,255,.15)", border: "1px solid rgba(110,168,255,.35)", color: "white", borderRadius: 12, padding: "10px 18px", cursor: "pointer", fontWeight: 800 }}>
+            style={{ background: "var(--accent-bg)", border: "1px solid var(--accent-border)", color: "var(--text-primary)", borderRadius: 12, padding: "10px 18px", cursor: "pointer", fontWeight: 800 }}>
             + Nouveau colis
           </button>
           <button onClick={() => navigate("/expediteur/dashboard")}
-            style={{ background: "rgba(255,255,255,.06)", border: "1px solid rgba(255,255,255,.10)", color: "white", borderRadius: 12, padding: "10px 16px", cursor: "pointer", fontWeight: 700 }}>
+            style={{ background: "var(--surface-card)", border: "1px solid var(--border-soft)", color: "var(--text-primary)", borderRadius: 12, padding: "10px 16px", cursor: "pointer", fontWeight: 700 }}>
             ← Retour
           </button>
         </div>
@@ -92,14 +94,14 @@ export default function TousColis() {
             placeholder="🔍 Rechercher par numéro, nom, adresse..."
             style={{
               flex: 1, minWidth: 240,
-              borderRadius: 12, border: "1px solid rgba(255,255,255,.14)",
-              background: "rgba(255,255,255,.04)", color: "#e8eefc",
+              borderRadius: 12, border: "1px solid var(--border-strong)",
+              background: "var(--surface-panel-soft)", color: "var(--text-primary)",
               padding: "10px 14px", outline: "none", fontSize: "0.9rem",
             }}
           />
           {["tous", "en_attente", "en_transit", "livré", "annulé", "retour"].map((s) => {
             const info = s === "tous"
-              ? { label: "Tous", color: "#7aa2ff", bg: "rgba(110,168,255,0.15)", border: "rgba(110,168,255,0.35)" }
+              ? { label: "Tous", color: "var(--accent-soft)", bg: "rgba(110,168,255,0.15)", border: "rgba(110,168,255,0.35)" }
               : STATUS_LABELS[s];
             const active = filterStatut === s;
             return (
@@ -107,7 +109,7 @@ export default function TousColis() {
                 padding: "9px 16px", borderRadius: 12, cursor: "pointer", fontWeight: 700, fontSize: "0.82rem",
                 background: active ? info.bg : "rgba(255,255,255,.04)",
                 border: active ? `1px solid ${info.border}` : "1px solid rgba(255,255,255,.10)",
-                color: active ? info.color : "rgba(232,238,252,0.6)",
+                color: active ? info.color : "var(--text-muted)",
               }}>
                 {info.label}
                 {s !== "tous" && (
@@ -144,16 +146,16 @@ export default function TousColis() {
 
       {/* MODAL SUPPRESSION */}
       {deleteConfirm && (
-        <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.7)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 100 }}>
-          <div style={{ background: "#0d1526", border: "1px solid rgba(255,255,255,.12)", borderRadius: 16, padding: 32, textAlign: "center", maxWidth: 360, width: "90%" }}>
+        <div style={{ position: "fixed", inset: 0, background: "var(--overlay-bg)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 100 }}>
+          <div style={{ background: "var(--auth-panel-bg)", border: "1px solid var(--border-soft)", borderRadius: 16, padding: 32, textAlign: "center", maxWidth: 360, width: "90%" }}>
             <div style={{ fontSize: "3rem" }}>🗑️</div>
-            <h3 style={{ margin: "12px 0 8px", color: "#e8eefc" }}>Supprimer ce colis ?</h3>
+            <h3 style={{ margin: "12px 0 8px", color: "var(--text-primary)" }}>Supprimer ce colis ?</h3>
             <p style={{ opacity: 0.7, marginBottom: 24 }}>Cette action est irréversible.</p>
             <div style={{ display: "flex", gap: 12 }}>
-              <button onClick={() => setDeleteConfirm(null)} style={{ flex: 1, padding: 12, border: "1px solid rgba(255,255,255,.14)", borderRadius: 10, background: "rgba(255,255,255,.06)", color: "#e8eefc", cursor: "pointer", fontWeight: 700 }}>
+              <button onClick={() => setDeleteConfirm(null)} style={{ flex: 1, padding: 12, border: "1px solid var(--border-strong)", borderRadius: 10, background: "var(--surface-card)", color: "var(--text-primary)", cursor: "pointer", fontWeight: 700 }}>
                 Annuler
               </button>
-              <button onClick={() => handleDelete(deleteConfirm)} style={{ flex: 1, padding: 12, border: "1px solid rgba(255,95,95,.35)", borderRadius: 10, background: "rgba(255,95,95,.15)", color: "#ff5f5f", cursor: "pointer", fontWeight: 700 }}>
+              <button onClick={() => handleDelete(deleteConfirm)} style={{ flex: 1, padding: 12, border: "1px solid var(--danger-border)", borderRadius: 10, background: "rgba(255,95,95,.15)", color: "var(--danger)", cursor: "pointer", fontWeight: 700 }}>
                 Supprimer
               </button>
             </div>
@@ -167,11 +169,11 @@ export default function TousColis() {
 function ColisCard({ colis, onEdit, onDelete }) {
   const status = STATUS_LABELS[colis.statut] || { label: colis.statut, color: "#94a3b8", bg: "rgba(148,163,184,0.1)", border: "rgba(148,163,184,0.3)" };
   return (
-    <div style={{ borderRadius: 14, border: "1px solid rgba(255,255,255,.10)", background: "rgba(255,255,255,.04)", overflow: "hidden" }}>
+    <div style={{ borderRadius: 14, border: "1px solid var(--border-soft)", background: "var(--surface-panel-soft)", overflow: "hidden" }}>
 
       {/* Header carte */}
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "12px 16px", background: "rgba(0,0,0,.25)", borderBottom: "1px solid rgba(255,255,255,.07)" }}>
-        <span style={{ fontFamily: "monospace", color: "#7aa2ff", fontSize: "0.85rem", fontWeight: 700 }}>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "12px 16px", background: "var(--surface-deep)", borderBottom: "1px solid rgba(255,255,255,.07)" }}>
+        <span style={{ fontFamily: "monospace", color: "var(--accent-soft)", fontSize: "0.85rem", fontWeight: 700 }}>
           #{colis.numero_suivi}
         </span>
         <span style={{ background: status.bg, border: `1px solid ${status.border}`, color: status.color, padding: "3px 10px", borderRadius: 20, fontSize: "0.75rem", fontWeight: 700 }}>
@@ -193,14 +195,14 @@ function ColisCard({ colis, onEdit, onDelete }) {
           <div style={{ fontSize: "0.7rem", opacity: 0.5, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 3 }}>Adresse</div>
           <div style={{ fontSize: "0.88rem", opacity: 0.9 }}>{colis.adresse_livraison}</div>
         </div>
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 8, background: "rgba(0,0,0,.2)", borderRadius: 10, padding: 12 }}>
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 8, background: "var(--surface-inset-strong)", borderRadius: 10, padding: 12 }}>
           <div>
             <div style={{ fontSize: "0.68rem", opacity: 0.5, marginBottom: 3 }}>Poids</div>
             <div style={{ fontWeight: 800, fontSize: "0.9rem" }}>{colis.poids} kg</div>
           </div>
           <div>
             <div style={{ fontSize: "0.68rem", opacity: 0.5, marginBottom: 3 }}>Prix</div>
-            <div style={{ fontWeight: 800, color: "#2ccb76", fontSize: "0.9rem" }}>{colis.prix} DT</div>
+            <div style={{ fontWeight: 800, color: "var(--success)", fontSize: "0.9rem" }}>{colis.prix} DT</div>
           </div>
           <div>
             <div style={{ fontSize: "0.68rem", opacity: 0.5, marginBottom: 3 }}>Date</div>
@@ -212,11 +214,11 @@ function ColisCard({ colis, onEdit, onDelete }) {
       </div>
 
       {/* Actions */}
-      <div style={{ display: "flex", borderTop: "1px solid rgba(255,255,255,.07)" }}>
-        <button onClick={onEdit} style={{ flex: 1, border: "none", padding: 12, background: "rgba(110,168,255,.08)", color: "#7aa2ff", cursor: "pointer", fontWeight: 700, borderRight: "1px solid rgba(255,255,255,.07)" }}>
+      <div style={{ display: "flex", borderTop: "1px solid var(--border-subtle)" }}>
+        <button onClick={onEdit} style={{ flex: 1, border: "none", padding: 12, background: "var(--accent-bg-soft)", color: "var(--accent-soft)", cursor: "pointer", fontWeight: 700, borderRight: "1px solid var(--border-subtle)" }}>
           ✏️ Modifier
         </button>
-        <button onClick={onDelete} style={{ flex: 1, border: "none", padding: 12, background: "rgba(255,95,95,.08)", color: "#ff5f5f", cursor: "pointer", fontWeight: 700 }}>
+        <button onClick={onDelete} style={{ flex: 1, border: "none", padding: 12, background: "var(--danger-bg)", color: "var(--danger)", cursor: "pointer", fontWeight: 700 }}>
           🗑️ Supprimer
         </button>
       </div>

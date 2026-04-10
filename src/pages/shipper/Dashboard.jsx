@@ -2,20 +2,21 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import colisService from "../../api/colisService";
 import { api } from "../../api/client";
+import ThemeToggleButton from "../../components/ThemeToggleButton.jsx";
 
 const STATUS_LABELS = {
-  en_attente: { label: "En attente", color: "#f59e0b", bg: "rgba(245,158,11,0.15)",  border: "rgba(245,158,11,0.35)"  },
-  retour:      { label: "Retour",      color: "#a78bfa", bg: "rgba(167,139,250,0.15)", border: "rgba(167,139,250,0.35)" },
-  en_transit:  { label: "En transit", color: "#7aa2ff", bg: "rgba(110,168,255,0.15)", border: "rgba(110,168,255,0.35)" },
-  livré:       { label: "Livré",      color: "#2ccb76", bg: "rgba(44,203,118,0.15)",  border: "rgba(44,203,118,0.35)"  },
-  annulé:      { label: "Annulé",     color: "#ff5f5f", bg: "rgba(255,95,95,0.15)",   border: "rgba(255,95,95,0.35)"   },
+  en_attente: { label: "En attente", color: "var(--warning)", bg: "rgba(245,158,11,0.15)",  border: "rgba(245,158,11,0.35)"  },
+  retour:      { label: "Retour",      color: "var(--violet)", bg: "rgba(167,139,250,0.15)", border: "rgba(167,139,250,0.35)" },
+  en_transit:  { label: "En transit", color: "var(--accent-soft)", bg: "rgba(110,168,255,0.15)", border: "rgba(110,168,255,0.35)" },
+  livré:       { label: "Livré",      color: "var(--success)", bg: "rgba(44,203,118,0.15)",  border: "rgba(44,203,118,0.35)"  },
+  annulé:      { label: "Annulé",     color: "var(--danger)", bg: "rgba(255,95,95,0.15)",   border: "rgba(255,95,95,0.35)"   },
 };
 
 const inputStyle = {
   width: "100%", borderRadius: 12,
-  border: "1px solid rgba(255,255,255,.14)",
-  background: "rgba(255,255,255,.06)",
-  color: "#e8eefc", padding: "11px 14px",
+  border: "1px solid var(--border-strong)",
+  background: "var(--surface-card)",
+  color: "var(--text-primary)", padding: "11px 14px",
   outline: "none", fontSize: "0.95rem", boxSizing: "border-box",
 };
 
@@ -119,7 +120,7 @@ export default function Dashboard() {
   };
 
   const handleLogout = () => {
-    localStorage.removeItem("access_token");
+    localStorage.removeItem("shipper_access_token");
     navigate("/expediteur/login");
   };
 
@@ -132,18 +133,18 @@ export default function Dashboard() {
     : [];
 
   const stats = [
-    { label: "Total colis", value: colisList.length,                                        color: "#7aa2ff", bg: "rgba(110,168,255,0.10)", statut: null,         clickable: false },
-    { label: "En attente",  value: colisList.filter(c => c.statut === "en_attente").length, color: "#f59e0b", bg: "rgba(245,158,11,0.10)",  statut: "en_attente", clickable: true  },
-    { label: "En transit",  value: colisList.filter(c => c.statut === "en_transit").length, color: "#7aa2ff", bg: "rgba(110,168,255,0.10)", statut: "en_transit", clickable: true  },
-    { label: "Livrés",      value: colisList.filter(c => c.statut === "livré").length,      color: "#2ccb76", bg: "rgba(44,203,118,0.10)",  statut: "livré",      clickable: true  },
-    { label: "Retour",      value: colisList.filter(c => c.statut === "retour").length,     color: "#a78bfa", bg: "rgba(167,139,250,0.10)", statut: "retour",     clickable: true  },
+    { label: "Total colis", value: colisList.length,                                        color: "var(--accent-soft)", bg: "rgba(110,168,255,0.10)", statut: null,         clickable: false },
+    { label: "En attente",  value: colisList.filter(c => c.statut === "en_attente").length, color: "var(--warning)", bg: "rgba(245,158,11,0.10)",  statut: "en_attente", clickable: true  },
+    { label: "En transit",  value: colisList.filter(c => c.statut === "en_transit").length, color: "var(--accent-soft)", bg: "rgba(110,168,255,0.10)", statut: "en_transit", clickable: true  },
+    { label: "Livrés",      value: colisList.filter(c => c.statut === "livré").length,      color: "var(--success)", bg: "rgba(44,203,118,0.10)",  statut: "livré",      clickable: true  },
+    { label: "Retour",      value: colisList.filter(c => c.statut === "retour").length,     color: "var(--violet)", bg: "rgba(167,139,250,0.10)", statut: "retour",     clickable: true  },
   ];
 
   return (
-    <div style={{ minHeight: "100vh", background: "#070b14", color: "#e8eefc", fontFamily: "system-ui, Arial, sans-serif" }}>
+    <div style={{ minHeight: "100vh", background: "var(--page-bg)", color: "var(--text-primary)", fontFamily: "system-ui, Arial, sans-serif" }}>
 
       {/* HEADER */}
-      <header style={{ position: "sticky", top: 0, zIndex: 30, display: "flex", alignItems: "center", justifyContent: "space-between", background: "rgba(7,11,20,0.92)", borderBottom: "1px solid rgba(255,255,255,0.08)", backdropFilter: "blur(10px)", padding: "14px 28px" }}>
+      <header style={{ position: "sticky", top: 0, zIndex: 30, display: "flex", alignItems: "center", justifyContent: "space-between", background: "var(--header-bg)", borderBottom: "1px solid rgba(255,255,255,0.08)", backdropFilter: "blur(10px)", padding: "14px 28px" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
           <div style={{ width: 10, height: 10, borderRadius: "50%", background: "#7aa2ff", boxShadow: "0 0 0 6px rgba(122,162,255,0.15)" }} />
           <span style={{ fontWeight: 900, fontSize: "1.1rem" }}>🚚 MZ Logistic</span>
@@ -151,10 +152,11 @@ export default function Dashboard() {
           <span style={{ opacity: 0.7, fontSize: "0.9rem" }}>Tableau de bord</span>
         </div>
         <div style={{ display: "flex", gap: 10 }}>
-          <button onClick={openProfil} style={{ display: "flex", alignItems: "center", gap: 8, background: "rgba(255,255,255,.06)", border: "1px solid rgba(255,255,255,.14)", color: "#e8eefc", borderRadius: 12, padding: "10px 16px", cursor: "pointer", fontWeight: 700 }}>
+          <ThemeToggleButton compact />
+          <button onClick={openProfil} style={{ display: "flex", alignItems: "center", gap: 8, background: "var(--surface-card)", border: "1px solid var(--border-strong)", color: "var(--text-primary)", borderRadius: 12, padding: "10px 16px", cursor: "pointer", fontWeight: 700 }}>
             👤 Mon Profil
           </button>
-          <button onClick={handleLogout} style={{ background: "rgba(255,95,95,.15)", border: "1px solid rgba(255,95,95,.35)", color: "#ff5f5f", borderRadius: 12, padding: "10px 16px", cursor: "pointer", fontWeight: 700 }}>
+          <button onClick={handleLogout} style={{ background: "rgba(255,95,95,.15)", border: "1px solid var(--danger-border)", color: "var(--danger)", borderRadius: 12, padding: "10px 16px", cursor: "pointer", fontWeight: 700 }}>
             ⏻ Déconnexion
           </button>
         </div>
@@ -166,14 +168,14 @@ export default function Dashboard() {
           <div style={{ marginBottom: 10, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
             <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
               <span style={{ fontSize: "1.1rem" }}>🔔</span>
-              <span style={{ fontWeight: 800, fontSize: "0.9rem", color: "#f59e0b" }}>
+              <span style={{ fontWeight: 800, fontSize: "0.9rem", color: "var(--warning)" }}>
                 {notifications.length} notification{notifications.length > 1 ? "s" : ""} de l'admin
               </span>
-              <span style={{ fontSize: "0.72rem", opacity: 0.45, background: "rgba(245,158,11,.1)", border: "1px solid rgba(245,158,11,.25)", color: "#f59e0b", padding: "1px 8px", borderRadius: 8 }}>
+              <span style={{ fontSize: "0.72rem", opacity: 0.45, background: "rgba(245,158,11,.1)", border: "1px solid rgba(245,158,11,.25)", color: "var(--warning)", padding: "1px 8px", borderRadius: 8 }}>
                 expire après 48h
               </span>
             </div>
-            <button onClick={dismissAllNotifs} style={{ background: "none", border: "none", color: "rgba(232,238,252,0.4)", cursor: "pointer", fontSize: "0.78rem", textDecoration: "underline" }}>
+            <button onClick={dismissAllNotifs} style={{ background: "none", border: "none", color: "var(--text-soft)", cursor: "pointer", fontSize: "0.78rem", textDecoration: "underline" }}>
               Tout marquer comme lu
             </button>
           </div>
@@ -210,21 +212,21 @@ export default function Dashboard() {
                       </div>
                       <div style={{ fontSize: "0.85rem" }}>
                         <span style={{ opacity: 0.6 }}>N° suivi : </span>
-                        <span style={{ fontFamily: "monospace", color: "#7aa2ff", fontWeight: 700, fontSize: "0.9rem" }}>#{n.numero_suivi}</span>
+                        <span style={{ fontFamily: "monospace", color: "var(--accent-soft)", fontWeight: 700, fontSize: "0.9rem" }}>#{n.numero_suivi}</span>
                       </div>
                       {accepted ? (
-                        <div style={{ marginTop: 4, fontSize: "0.8rem", color: "#2ccb76", opacity: 0.8 }}>
+                        <div style={{ marginTop: 4, fontSize: "0.8rem", color: "var(--success)", opacity: 0.8 }}>
                           ✓ Ce colis est confirmé et sera pris en charge par un livreur
                         </div>
                       ) : (
-                        <div style={{ marginTop: 4, fontSize: "0.8rem", color: "#ff5f5f", opacity: 0.8 }}>
+                        <div style={{ marginTop: 4, fontSize: "0.8rem", color: "var(--danger)", opacity: 0.8 }}>
                           ✗ Ce colis a été annulé — contactez l'admin pour plus d'info
                         </div>
                       )}
                     </div>
                   </div>
                   <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 8 }}>
-                    <button onClick={() => dismissNotif(n.id)} style={{ background: "none", border: "none", color: "rgba(232,238,252,0.4)", cursor: "pointer", fontSize: "1.1rem", padding: 0 }}>✕</button>
+                    <button onClick={() => dismissNotif(n.id)} style={{ background: "none", border: "none", color: "var(--text-soft)", cursor: "pointer", fontSize: "1.1rem", padding: 0 }}>✕</button>
                     <div style={{ fontSize: "0.68rem", opacity: 0.45, textAlign: "right", whiteSpace: "nowrap" }}>
                       ⏱ expire dans {hoursLeft > 0 ? `${hoursLeft}h ${minsLeft}m` : `${minsLeft}m`}
                     </div>
@@ -277,7 +279,7 @@ export default function Dashboard() {
             )}
           </div>
           <button onClick={() => navigate("/expediteur/colis/nouveau")}
-            style={{ background: "rgba(110,168,255,.15)", border: "1px solid rgba(110,168,255,.35)", color: "white", borderRadius: 12, padding: "10px 20px", cursor: "pointer", fontWeight: 800 }}>
+            style={{ background: "var(--accent-bg)", border: "1px solid var(--accent-border)", color: "var(--text-primary)", borderRadius: 12, padding: "10px 20px", cursor: "pointer", fontWeight: 800 }}>
             + Nouveau colis
           </button>
         </div>
@@ -297,18 +299,18 @@ export default function Dashboard() {
             </div>
           )
         ) : (
-          <div style={{ borderRadius: 14, border: "1px dashed rgba(255,255,255,.12)", background: "rgba(255,255,255,.02)", padding: "60px 20px", textAlign: "center" }}>
+          <div style={{ borderRadius: 14, border: "1px dashed rgba(255,255,255,.12)", background: "var(--surface-panel-faint)", padding: "60px 20px", textAlign: "center" }}>
             <div style={{ fontSize: "3.5rem", marginBottom: 14 }}>📦</div>
             <p style={{ margin: "0 0 24px", opacity: 0.6, fontSize: "0.95rem" }}>
               Gérez vos colis depuis les boutons ci-dessus
             </p>
             <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
               <button onClick={() => navigate("/expediteur/colis/tous")}
-                style={{ background: "rgba(255,255,255,.06)", border: "1px solid rgba(255,255,255,.14)", color: "#e8eefc", borderRadius: 12, padding: "12px 24px", cursor: "pointer", fontWeight: 700 }}>
+                style={{ background: "var(--surface-card)", border: "1px solid var(--border-strong)", color: "var(--text-primary)", borderRadius: 12, padding: "12px 24px", cursor: "pointer", fontWeight: 700 }}>
                 🗂️ Voir tous les colis ({loading ? "..." : colisList.length})
               </button>
               <button onClick={() => navigate("/expediteur/colis/nouveau")}
-                style={{ background: "rgba(110,168,255,.15)", border: "1px solid rgba(110,168,255,.35)", color: "white", borderRadius: 12, padding: "12px 24px", cursor: "pointer", fontWeight: 800 }}>
+                style={{ background: "var(--accent-bg)", border: "1px solid var(--accent-border)", color: "var(--text-primary)", borderRadius: 12, padding: "12px 24px", cursor: "pointer", fontWeight: 800 }}>
                 + Créer un nouveau colis
               </button>
             </div>
@@ -318,8 +320,8 @@ export default function Dashboard() {
 
       {/* MODAL PROFIL */}
       {showProfil && (
-        <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.7)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 100 }}>
-          <div style={{ background: "#0d1526", border: "1px solid rgba(255,255,255,.12)", borderRadius: 16, padding: 28, width: "90%", maxWidth: 440 }}>
+        <div style={{ position: "fixed", inset: 0, background: "var(--overlay-bg)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 100 }}>
+          <div style={{ background: "var(--auth-panel-bg)", border: "1px solid var(--border-soft)", borderRadius: 16, padding: 28, width: "90%", maxWidth: 440 }}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 20 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
                 <div style={{ width: 44, height: 44, borderRadius: "50%", background: "rgba(110,168,255,.2)", border: "1px solid rgba(110,168,255,.4)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "1.3rem" }}>👤</div>
@@ -328,21 +330,21 @@ export default function Dashboard() {
                   <div style={{ opacity: 0.6, fontSize: "0.8rem" }}>Informations de votre compte</div>
                 </div>
               </div>
-              <button onClick={() => setShowProfil(false)} style={{ background: "none", border: "none", color: "#e8eefc", fontSize: "1.4rem", cursor: "pointer", opacity: 0.6 }}>✕</button>
+              <button onClick={() => setShowProfil(false)} style={{ background: "none", border: "none", color: "var(--text-primary)", fontSize: "1.4rem", cursor: "pointer", opacity: 0.6 }}>✕</button>
             </div>
 
             {profil === null ? (
               <p style={{ textAlign: "center", opacity: 0.6 }}>Chargement...</p>
             ) : (
               <>
-                <div style={{ background: "rgba(255,255,255,.04)", border: "1px solid rgba(255,255,255,.08)", borderRadius: 12, padding: 14, marginBottom: 18, display: "flex", flexDirection: "column", gap: 10 }}>
+                <div style={{ background: "var(--surface-panel-soft)", border: "1px solid var(--border-subtle)", borderRadius: 12, padding: 14, marginBottom: 18, display: "flex", flexDirection: "column", gap: 10 }}>
                   {[
                     { label: "Nom",    value: profil.name },
-                    { label: "Rôle",   value: profil.role,   color: "#7aa2ff" },
+                    { label: "Rôle",   value: profil.role,   color: "var(--accent-soft)" },
                     { label: "Statut", value: profil.is_active ? "✅ Actif" : "❌ Inactif", color: profil.is_active ? "#2ccb76" : "#ff5f5f" },
                   ].map((row, i) => (
                     <div key={i}>
-                      {i > 0 && <div style={{ borderTop: "1px solid rgba(255,255,255,.07)", marginBottom: 10 }} />}
+                      {i > 0 && <div style={{ borderTop: "1px solid var(--border-subtle)", marginBottom: 10 }} />}
                       <div style={{ display: "flex", justifyContent: "space-between" }}>
                         <span style={{ opacity: 0.6, fontSize: "0.82rem" }}>{row.label}</span>
                         <span style={{ fontWeight: 700, color: row.color || "#e8eefc", textTransform: "capitalize" }}>{row.value}</span>
@@ -356,7 +358,7 @@ export default function Dashboard() {
                     <div style={{ fontSize: 12, opacity: 0.75, marginBottom: 6 }}>📧 Email *</div>
                     <input name="email" type="email" value={profilEdit.email} onChange={handleProfilChange}
                       style={{ ...inputStyle, borderColor: profilErrors.email ? "rgba(255,95,95,.5)" : "rgba(255,255,255,.14)" }} />
-                    {profilErrors.email && <span style={{ color: "#ff5f5f", fontSize: "0.78rem" }}>{profilErrors.email}</span>}
+                    {profilErrors.email && <span style={{ color: "var(--danger)", fontSize: "0.78rem" }}>{profilErrors.email}</span>}
                   </div>
                   <div>
                     <div style={{ fontSize: 12, opacity: 0.75, marginBottom: 6 }}>📱 Téléphone</div>
@@ -366,16 +368,16 @@ export default function Dashboard() {
                 </div>
 
                 {profilSuccess && (
-                  <div style={{ marginTop: 12, background: "rgba(44,203,118,.12)", border: "1px solid rgba(44,203,118,.35)", color: "#2ccb76", padding: "10px 14px", borderRadius: 10, fontSize: "0.88rem", fontWeight: 700 }}>
+                  <div style={{ marginTop: 12, background: "var(--success-bg)", border: "1px solid var(--success-border)", color: "var(--success)", padding: "10px 14px", borderRadius: 10, fontSize: "0.88rem", fontWeight: 700 }}>
                     ✅ Profil mis à jour avec succès
                   </div>
                 )}
 
                 <div style={{ display: "flex", gap: 10, marginTop: 18 }}>
-                  <button onClick={() => setShowProfil(false)} style={{ flex: 1, padding: 12, border: "1px solid rgba(255,255,255,.14)", borderRadius: 10, background: "rgba(255,255,255,.06)", color: "#e8eefc", cursor: "pointer", fontWeight: 700 }}>
+                  <button onClick={() => setShowProfil(false)} style={{ flex: 1, padding: 12, border: "1px solid var(--border-strong)", borderRadius: 10, background: "var(--surface-card)", color: "var(--text-primary)", cursor: "pointer", fontWeight: 700 }}>
                     Fermer
                   </button>
-                  <button onClick={handleProfilSave} disabled={profilLoading} style={{ flex: 1, padding: 12, border: "1px solid rgba(110,168,255,.35)", borderRadius: 10, background: "rgba(110,168,255,.15)", color: "white", cursor: "pointer", fontWeight: 800, opacity: profilLoading ? 0.7 : 1 }}>
+                  <button onClick={handleProfilSave} disabled={profilLoading} style={{ flex: 1, padding: 12, border: "1px solid var(--accent-border)", borderRadius: 10, background: "var(--accent-bg)", color: "var(--text-primary)", cursor: "pointer", fontWeight: 800, opacity: profilLoading ? 0.7 : 1 }}>
                     {profilLoading ? "Enregistrement..." : "💾 Enregistrer"}
                   </button>
                 </div>
@@ -392,9 +394,9 @@ export default function Dashboard() {
 function ColisCardLecture({ colis }) {
   const status = STATUS_LABELS[colis.statut] || { label: colis.statut, color: "#94a3b8", bg: "rgba(148,163,184,0.1)", border: "rgba(148,163,184,0.3)" };
   return (
-    <div style={{ borderRadius: 14, border: "1px solid rgba(255,255,255,.10)", background: "rgba(255,255,255,.04)", overflow: "hidden" }}>
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "12px 16px", background: "rgba(0,0,0,.25)", borderBottom: "1px solid rgba(255,255,255,.07)" }}>
-        <span style={{ fontFamily: "monospace", color: "#7aa2ff", fontSize: "0.85rem", fontWeight: 700 }}>
+    <div style={{ borderRadius: 14, border: "1px solid var(--border-soft)", background: "var(--surface-panel-soft)", overflow: "hidden" }}>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "12px 16px", background: "var(--surface-deep)", borderBottom: "1px solid rgba(255,255,255,.07)" }}>
+        <span style={{ fontFamily: "monospace", color: "var(--accent-soft)", fontSize: "0.85rem", fontWeight: 700 }}>
           #{colis.numero_suivi}
         </span>
         <span style={{ background: status.bg, border: `1px solid ${status.border}`, color: status.color, padding: "3px 10px", borderRadius: 20, fontSize: "0.75rem", fontWeight: 700 }}>
@@ -411,17 +413,18 @@ function ColisCardLecture({ colis }) {
           <div style={{ fontSize: "0.7rem", opacity: 0.5, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 3 }}>Adresse</div>
           <div style={{ fontSize: "0.88rem", opacity: 0.9 }}>{colis.adresse_livraison}</div>
         </div>
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, background: "rgba(0,0,0,.2)", borderRadius: 10, padding: 12 }}>
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, background: "var(--surface-inset-strong)", borderRadius: 10, padding: 12 }}>
           <div>
             <div style={{ fontSize: "0.68rem", opacity: 0.5, marginBottom: 3 }}>Poids</div>
             <div style={{ fontWeight: 800 }}>{colis.poids} kg</div>
           </div>
           <div>
             <div style={{ fontSize: "0.68rem", opacity: 0.5, marginBottom: 3 }}>Prix</div>
-            <div style={{ fontWeight: 800, color: "#2ccb76" }}>{colis.prix} DT</div>
+            <div style={{ fontWeight: 800, color: "var(--success)" }}>{colis.prix} DT</div>
           </div>
         </div>
       </div>
     </div>
   );
 }
+

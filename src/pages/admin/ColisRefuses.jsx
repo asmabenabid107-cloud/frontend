@@ -2,11 +2,11 @@ import { useEffect, useState } from "react";
 import { api } from "../../api/client.js";
 
 const STATUS_STYLES = {
-  en_attente: { label: "En attente", color: "#f59e0b", bg: "rgba(245,158,11,0.15)",  border: "rgba(245,158,11,0.35)"  },
-  en_transit: { label: "En transit", color: "#7aa2ff", bg: "rgba(110,168,255,0.15)", border: "rgba(110,168,255,0.35)" },
-  livré:      { label: "Livré",      color: "#2ccb76", bg: "rgba(44,203,118,0.15)",  border: "rgba(44,203,118,0.35)"  },
-  annulé:     { label: "Annulé",     color: "#ff5f5f", bg: "rgba(255,95,95,0.15)",   border: "rgba(255,95,95,0.35)"   },
-  retour:     { label: "Retour",     color: "#a78bfa", bg: "rgba(167,139,250,0.15)", border: "rgba(167,139,250,0.35)" },
+  en_attente: { label: "En attente", color: "var(--warning)", bg: "rgba(245,158,11,0.15)",  border: "rgba(245,158,11,0.35)"  },
+  en_transit: { label: "En transit", color: "var(--accent-soft)", bg: "rgba(110,168,255,0.15)", border: "rgba(110,168,255,0.35)" },
+  livré:      { label: "Livré",      color: "var(--success)", bg: "rgba(44,203,118,0.15)",  border: "rgba(44,203,118,0.35)"  },
+  annulé:     { label: "Annulé",     color: "var(--danger)", bg: "rgba(255,95,95,0.15)",   border: "rgba(255,95,95,0.35)"   },
+  retour:     { label: "Retour",     color: "var(--violet)", bg: "rgba(167,139,250,0.15)", border: "rgba(167,139,250,0.35)" },
 };
 
 export default function ColisRefuses() {
@@ -38,7 +38,7 @@ export default function ColisRefuses() {
   const toggleExpand = (id) => setExpanded(prev => prev === id ? null : id);
 
   return (
-    <div style={{ padding: "24px 28px", fontFamily: "system-ui, Arial, sans-serif", color: "#e8eefc" }}>
+    <div style={{ padding: "24px 28px", fontFamily: "system-ui, Arial, sans-serif", color: "var(--text-primary)" }}>
 
       {/* HEADER */}
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 20 }}>
@@ -48,16 +48,16 @@ export default function ColisRefuses() {
             {loading ? "Chargement..." : `${colisList.length} colis refusés`}
           </p>
         </div>
-        <button onClick={loadColis} style={{ background: "rgba(255,95,95,.15)", border: "1px solid rgba(255,95,95,.35)", color: "#ff5f5f", borderRadius: 10, padding: "10px 18px", cursor: "pointer", fontWeight: 700 }}>
+        <button onClick={loadColis} style={{ background: "rgba(255,95,95,.15)", border: "1px solid var(--danger-border)", color: "var(--danger)", borderRadius: 10, padding: "10px 18px", cursor: "pointer", fontWeight: 700 }}>
           🔄 Rafraîchir
         </button>
       </div>
 
       {/* Stat card */}
-      <div style={{ marginBottom: 20, padding: "16px 20px", borderRadius: 14, background: "rgba(255,95,95,.08)", border: "1px solid rgba(255,95,95,.25)", display: "flex", alignItems: "center", gap: 16 }}>
-        <div style={{ fontSize: "2.5rem", fontWeight: 900, color: "#ff5f5f" }}>{colisList.length}</div>
+      <div style={{ marginBottom: 20, padding: "16px 20px", borderRadius: 14, background: "var(--danger-bg)", border: "1px solid rgba(255,95,95,.25)", display: "flex", alignItems: "center", gap: 16 }}>
+        <div style={{ fontSize: "2.5rem", fontWeight: 900, color: "var(--danger)" }}>{colisList.length}</div>
         <div>
-          <div style={{ fontWeight: 800, color: "#ff5f5f" }}>Colis refusés par l'admin</div>
+          <div style={{ fontWeight: 800, color: "var(--danger)" }}>Colis refusés par l'admin</div>
           <div style={{ opacity: 0.6, fontSize: "0.82rem" }}>Ces colis ont été refusés et marqués comme annulés</div>
         </div>
       </div>
@@ -65,7 +65,7 @@ export default function ColisRefuses() {
       {/* SEARCH */}
       <input value={search} onChange={e => setSearch(e.target.value)}
         placeholder="🔍 Rechercher par numéro, nom, adresse..."
-        style={{ width: "100%", maxWidth: 500, borderRadius: 10, border: "1px solid rgba(255,255,255,.14)", background: "rgba(255,255,255,.04)", color: "#e8eefc", padding: "10px 14px", outline: "none", fontSize: "0.9rem", marginBottom: 20, boxSizing: "border-box" }}
+        style={{ width: "100%", maxWidth: 500, borderRadius: 10, border: "1px solid var(--border-strong)", background: "var(--surface-panel-soft)", color: "var(--text-primary)", padding: "10px 14px", outline: "none", fontSize: "0.9rem", marginBottom: 20, boxSizing: "border-box" }}
       />
 
       {/* LISTE */}
@@ -87,11 +87,11 @@ export default function ColisRefuses() {
 
                 {/* Ligne principale */}
                 <div style={{ display: "flex", alignItems: "center", gap: 14, padding: "14px 18px", flexWrap: "wrap" }}>
-                  <button onClick={() => toggleExpand(colis.id)} style={{ background: "none", border: "none", color: "#ff5f5f", cursor: "pointer", fontSize: "1rem", padding: 0, minWidth: 20 }}>
+                  <button onClick={() => toggleExpand(colis.id)} style={{ background: "none", border: "none", color: "var(--danger)", cursor: "pointer", fontSize: "1rem", padding: 0, minWidth: 20 }}>
                     {isOpen ? "▼" : "▶"}
                   </button>
                   <div style={{ minWidth: 170 }}>
-                    <div style={{ fontFamily: "monospace", color: "#7aa2ff", fontWeight: 800, fontSize: "0.88rem" }}>#{colis.numero_suivi}</div>
+                    <div style={{ fontFamily: "monospace", color: "var(--accent-soft)", fontWeight: 800, fontSize: "0.88rem" }}>#{colis.numero_suivi}</div>
                     <span style={{ background: st.bg, border: `1px solid ${st.border}`, color: st.color, padding: "2px 9px", borderRadius: 20, fontSize: "0.7rem", fontWeight: 700, marginTop: 4, display: "inline-block" }}>{st.label}</span>
                   </div>
                   <div style={{ flex: 1, minWidth: 130 }}>
@@ -101,17 +101,17 @@ export default function ColisRefuses() {
                   <div style={{ flex: 1, minWidth: 130, opacity: 0.75, fontSize: "0.83rem" }}>📍 {colis.adresse_livraison}</div>
                   <div style={{ display: "flex", gap: 14, fontSize: "0.83rem" }}>
                     <div><span style={{ opacity: 0.5 }}>Poids </span><strong>{colis.poids} kg</strong></div>
-                    <div><span style={{ opacity: 0.5 }}>Prix </span><strong style={{ color: "#ff5f5f", textDecoration: "line-through", opacity: 0.7 }}>{colis.prix} DT</strong></div>
-                    {produits.length > 0 && <div><span style={{ opacity: 0.5 }}>Produits </span><strong style={{ color: "#a78bfa" }}>{produits.length}</strong></div>}
+                    <div><span style={{ opacity: 0.5 }}>Prix </span><strong style={{ color: "var(--danger)", textDecoration: "line-through", opacity: 0.7 }}>{colis.prix} DT</strong></div>
+                    {produits.length > 0 && <div><span style={{ opacity: 0.5 }}>Produits </span><strong style={{ color: "var(--violet)" }}>{produits.length}</strong></div>}
                   </div>
-                  <div style={{ marginLeft: "auto", background: "rgba(255,95,95,.12)", border: "1px solid rgba(255,95,95,.35)", color: "#ff5f5f", padding: "4px 12px", borderRadius: 8, fontSize: "0.78rem", fontWeight: 700 }}>
+                  <div style={{ marginLeft: "auto", background: "rgba(255,95,95,.12)", border: "1px solid var(--danger-border)", color: "var(--danger)", padding: "4px 12px", borderRadius: 8, fontSize: "0.78rem", fontWeight: 700 }}>
                     ❌ Refusé
                   </div>
                 </div>
 
                 {/* Détails expandable */}
                 {isOpen && (
-                  <div style={{ borderTop: "1px solid rgba(255,255,255,.07)", padding: "16px 20px", background: "rgba(0,0,0,.2)" }}>
+                  <div style={{ borderTop: "1px solid var(--border-subtle)", padding: "16px 20px", background: "var(--surface-inset-strong)" }}>
                     <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20, marginBottom: 16 }}>
                       <div>
                         <div style={{ fontWeight: 800, fontSize: "0.82rem", opacity: 0.6, textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: 10 }}>👤 Destinataire</div>
@@ -125,11 +125,11 @@ export default function ColisRefuses() {
                       <div>
                         <div style={{ fontWeight: 800, fontSize: "0.82rem", opacity: 0.6, textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: 10 }}>📦 Détails</div>
                         <div style={{ display: "flex", flexDirection: "column", gap: 6, fontSize: "0.88rem" }}>
-                          <div><span style={{ opacity: 0.5 }}>N° suivi : </span><span style={{ fontFamily: "monospace", color: "#7aa2ff" }}>#{colis.numero_suivi}</span></div>
+                          <div><span style={{ opacity: 0.5 }}>N° suivi : </span><span style={{ fontFamily: "monospace", color: "var(--accent-soft)" }}>#{colis.numero_suivi}</span></div>
                           <div><span style={{ opacity: 0.5 }}>Poids : </span><strong>{colis.poids} kg</strong></div>
                           <div><span style={{ opacity: 0.5 }}>Prix : </span><strong style={{ opacity: 0.5, textDecoration: "line-through" }}>{colis.prix} DT</strong></div>
                           <div><span style={{ opacity: 0.5 }}>Créé le : </span>{colis.created_at ? new Date(colis.created_at).toLocaleString("fr-TN") : "—"}</div>
-                          <div style={{ marginTop: 4, padding: "8px 12px", borderRadius: 8, background: "rgba(255,95,95,.1)", border: "1px solid rgba(255,95,95,.25)", color: "#ff5f5f", fontSize: "0.82rem", fontWeight: 700 }}>
+                          <div style={{ marginTop: 4, padding: "8px 12px", borderRadius: 8, background: "rgba(255,95,95,.1)", border: "1px solid rgba(255,95,95,.25)", color: "var(--danger)", fontSize: "0.82rem", fontWeight: 700 }}>
                             ❌ Ce colis a été refusé et annulé par l'admin
                           </div>
                         </div>
@@ -138,8 +138,8 @@ export default function ColisRefuses() {
                     {produits.length > 0 && (
                       <div>
                         <div style={{ fontWeight: 800, fontSize: "0.82rem", opacity: 0.6, textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: 10 }}>🛍️ Produits ({produits.length})</div>
-                        <div style={{ borderRadius: 10, overflow: "hidden", border: "1px solid rgba(255,255,255,.08)", opacity: 0.7 }}>
-                          <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr 1fr 1fr 1fr", background: "rgba(255,255,255,.06)", padding: "8px 14px" }}>
+                        <div style={{ borderRadius: 10, overflow: "hidden", border: "1px solid var(--border-subtle)", opacity: 0.7 }}>
+                          <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr 1fr 1fr 1fr", background: "var(--surface-card)", padding: "8px 14px" }}>
                             {["Produit","Taille","Qté","Prix/u","Total"].map((h,i) => (
                               <div key={i} style={{ fontSize: "0.7rem", opacity: 0.5, textTransform: "uppercase", fontWeight: 700 }}>{h}</div>
                             ))}
@@ -150,7 +150,7 @@ export default function ColisRefuses() {
                               <div style={{ opacity: 0.8 }}>{p.taille||"—"}</div>
                               <div style={{ opacity: 0.8 }}>×{p.quantite}</div>
                               <div style={{ opacity: 0.8 }}>{Number(p.prix).toFixed(2)} DT</div>
-                              <div style={{ fontWeight: 800, color: "#ff5f5f" }}>{((Number(p.quantite)||0)*(Number(p.prix)||0)).toFixed(2)} DT</div>
+                              <div style={{ fontWeight: 800, color: "var(--danger)" }}>{((Number(p.quantite)||0)*(Number(p.prix)||0)).toFixed(2)} DT</div>
                             </div>
                           ))}
                         </div>

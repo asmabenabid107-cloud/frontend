@@ -1,6 +1,26 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+
 import { api } from "../../api/client.js";
+import { REGION_OPTIONS } from "../../constants/courierOptions.js";
+
+const selectStyle = {
+  width: "100%",
+  borderRadius: 12,
+  border: "1px solid var(--border-soft)",
+  background: "var(--surface-card)",
+  color: "var(--text-primary)",
+  padding: "12px 14px",
+  outline: "none",
+};
+
+function getTodayDateValue() {
+  const now = new Date();
+  now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+  return now.toISOString().slice(0, 10);
+}
+
+const TODAY_DATE = getTodayDateValue();
 
 export default function Livreurs() {
   const navigate = useNavigate();
@@ -8,6 +28,10 @@ export default function Livreurs() {
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [msg, setMsg] = useState("");
+  const [approvalTarget, setApprovalTarget] = useState(null);
+  const [assignedRegion, setAssignedRegion] = useState(REGION_OPTIONS[0]);
+  const [contractEndDate, setContractEndDate] = useState("");
+  const [savingApproval, setSavingApproval] = useState(false);
 
   async function load() {
     setMsg("");
@@ -18,26 +42,51 @@ export default function Livreurs() {
     } catch (err) {
       const status = err?.response?.status;
       const detail = err?.response?.data?.detail;
-      if (status === 401) setMsg("Session expirée. Reconnecte-toi en admin.");
-      else if (status === 403) setMsg("Accès refusé: tu n'es pas admin.");
+      if (status === 401) setMsg("Session expiree. Reconnecte-toi en admin.");
+      else if (status === 403) setMsg("Acces refuse: tu n'es pas admin.");
       else setMsg(detail || err?.message || "Erreur chargement des demandes.");
     } finally {
       setLoading(false);
     }
   }
 
-  async function approve(id) {
+  function openApproveModal(courier) {
+    setAssignedRegion(courier?.assigned_region || REGION_OPTIONS[0]);
+    setContractEndDate("");
+    setApprovalTarget(courier);
+  }
+
+  function closeApproveModal() {
+    if (savingApproval) return;
+    setApprovalTarget(null);
+  }
+
+  async function approveSelectedCourier() {
+    if (!approvalTarget) return;
+    if (!contractEndDate) {
+      setMsg("Choisis une date de fin de contrat avant validation.");
+      return;
+    }
+
     setMsg("");
+    setSavingApproval(true);
     try {
-      await api.post(`/admin/couriers/${id}/approve`);
+      await api.post(`/admin/couriers/${approvalTarget.id}/approve`, {
+        assigned_region: assignedRegion,
+        contract_end_date: contractEndDate,
+      });
+      setApprovalTarget(null);
       await load();
+      navigate("/admin/livreurs/approuves");
     } catch (err) {
       setMsg(err?.response?.data?.detail || err?.message || "Erreur approbation.");
+    } finally {
+      setSavingApproval(false);
     }
   }
 
   async function reject(id) {
-    if (!confirm("Refuser ce livreur ? (le compte sera désactivé)")) return;
+    if (!confirm("Refuser ce livreur ? Le compte sera desactive.")) return;
     setMsg("");
     try {
       await api.post(`/admin/couriers/${id}/reject`);
@@ -47,11 +96,12 @@ export default function Livreurs() {
     }
   }
 
-  useEffect(() => { load(); }, []);
+  useEffect(() => {
+    load();
+  }, []);
 
   return (
     <div style={{ padding: 18 }}>
-      {/* Header */}
       <div
         style={{
           display: "flex",
@@ -61,7 +111,7 @@ export default function Livreurs() {
           flexWrap: "wrap",
           padding: 14,
           borderRadius: 18,
-          border: "1px solid rgba(255,255,255,.10)",
+          border: "1px solid var(--border-soft)",
           background:
             "radial-gradient(900px 280px at 85% -30%, rgba(45,91,255,.25), transparent 60%), rgba(255,255,255,.04)",
         }}
@@ -71,7 +121,7 @@ export default function Livreurs() {
             Demandes livreurs
           </div>
           <div style={{ opacity: 0.78, fontSize: 13, marginTop: 4 }}>
-            Comptes en attente d’approbation.
+            La region et la date de fin de contrat sont choisies au moment de l'approbation.
           </div>
         </div>
 
@@ -83,13 +133,13 @@ export default function Livreurs() {
               borderRadius: 14,
               padding: "10px 14px",
               fontWeight: 900,
-              border: "1px solid rgba(44,203,118,.35)",
-              background: "rgba(44,203,118,.12)",
-              color: "white",
+              border: "1px solid var(--success-border)",
+              background: "var(--success-bg)",
+              color: "var(--text-primary)",
               cursor: "pointer",
             }}
           >
-            Voir approuvés
+            Voir approuves
           </button>
 
           <button
@@ -100,14 +150,14 @@ export default function Livreurs() {
               borderRadius: 14,
               padding: "10px 14px",
               fontWeight: 900,
-              border: "1px solid rgba(255,255,255,.14)",
-              background: "rgba(255,255,255,.06)",
-              color: "white",
+              border: "1px solid var(--border-strong)",
+              background: "var(--surface-card)",
+              color: "var(--text-primary)",
               cursor: loading ? "not-allowed" : "pointer",
               opacity: loading ? 0.7 : 1,
             }}
           >
-            {loading ? "Chargement..." : "Rafraîchir"}
+            {loading ? "Chargement..." : "Rafraichir"}
           </button>
         </div>
       </div>
@@ -118,12 +168,12 @@ export default function Livreurs() {
             marginTop: 12,
             padding: 12,
             borderRadius: 16,
-            border: "1px solid rgba(255,92,119,.35)",
-            background: "rgba(255,92,119,.08)",
+            border: "1px solid var(--danger-border)",
+            background: "var(--danger-bg)",
           }}
         >
           <div style={{ fontWeight: 800 }}>{msg}</div>
-          {(msg.includes("Reconnecte") || msg.includes("Session expirée")) && (
+          {(msg.includes("Reconnecte") || msg.includes("Session expiree")) && (
             <div style={{ marginTop: 10 }}>
               <button
                 onClick={() => {
@@ -133,9 +183,9 @@ export default function Livreurs() {
                 style={{
                   borderRadius: 12,
                   padding: "10px 12px",
-                  border: "1px solid rgba(255,255,255,.14)",
-                  background: "rgba(255,255,255,.06)",
-                  color: "white",
+                  border: "1px solid var(--border-strong)",
+                  background: "var(--surface-card)",
+                  color: "var(--text-primary)",
                   cursor: "pointer",
                   fontWeight: 900,
                 }}
@@ -155,8 +205,8 @@ export default function Livreurs() {
             style={{
               padding: 16,
               borderRadius: 18,
-              border: "1px solid rgba(255,255,255,.10)",
-              background: "rgba(255,255,255,.04)",
+              border: "1px solid var(--border-soft)",
+              background: "var(--surface-panel-soft)",
               opacity: 0.9,
             }}
           >
@@ -169,11 +219,10 @@ export default function Livreurs() {
                 key={u.id}
                 style={{
                   borderRadius: 18,
-                  border: "1px solid rgba(255,255,255,.10)",
-                  background:
-                    "linear-gradient(180deg, rgba(255,255,255,.06), rgba(0,0,0,.18))",
+                  border: "1px solid var(--border-soft)",
+                  background: "linear-gradient(180deg, var(--surface-card), var(--surface-inset))",
                   padding: 14,
-                  boxShadow: "0 18px 50px rgba(0,0,0,.35)",
+                  boxShadow: "var(--shadow-soft)",
                   display: "grid",
                   gridTemplateColumns: "1fr auto",
                   gap: 14,
@@ -189,8 +238,8 @@ export default function Livreurs() {
                         fontWeight: 900,
                         padding: "6px 10px",
                         borderRadius: 999,
-                        border: "1px solid rgba(255,255,255,.14)",
-                        background: "rgba(255,255,255,.06)",
+                        border: "1px solid var(--border-strong)",
+                        background: "var(--surface-card)",
                         opacity: 0.92,
                       }}
                     >
@@ -206,7 +255,7 @@ export default function Livreurs() {
                       </span>
                     </div>
                     <div style={{ display: "flex", gap: 10, alignItems: "center", opacity: 0.9 }}>
-                      <span style={{ opacity: 0.75, width: 64, fontSize: 12 }}>Tél</span>
+                      <span style={{ opacity: 0.75, width: 64, fontSize: 12 }}>Tel</span>
                       <span style={{ fontSize: 13 }}>{u.phone}</span>
                     </div>
                   </div>
@@ -214,28 +263,28 @@ export default function Livreurs() {
 
                 <div style={{ display: "flex", gap: 10, flexWrap: "wrap", justifyContent: "flex-end" }}>
                   <button
-                    onClick={() => approve(u.id)}
+                    onClick={() => openApproveModal(u)}
                     style={{
                       borderRadius: 14,
-                      border: "1px solid rgba(44,203,118,.35)",
-                      background: "rgba(44,203,118,.12)",
-                      color: "white",
+                      border: "1px solid var(--success-border)",
+                      background: "var(--success-bg)",
+                      color: "var(--text-primary)",
                       padding: "10px 14px",
                       fontWeight: 950,
                       cursor: "pointer",
-                      minWidth: 120,
+                      minWidth: 140,
                     }}
                   >
-                    Confirmer
+                    Affecter et confirmer
                   </button>
 
                   <button
                     onClick={() => reject(u.id)}
                     style={{
                       borderRadius: 14,
-                      border: "1px solid rgba(255,95,95,.35)",
+                      border: "1px solid var(--danger-border)",
                       background: "rgba(255,95,95,.12)",
-                      color: "white",
+                      color: "var(--text-primary)",
                       padding: "10px 14px",
                       fontWeight: 950,
                       cursor: "pointer",
@@ -250,6 +299,102 @@ export default function Livreurs() {
           </div>
         )}
       </div>
+
+      {approvalTarget && (
+        <div
+          style={{
+            position: "fixed",
+            inset: 0,
+            background: "rgba(0,0,0,.72)",
+            display: "grid",
+            placeItems: "center",
+            padding: 20,
+            zIndex: 100,
+          }}
+        >
+          <div
+            style={{
+              width: "min(520px, 92vw)",
+              background: "var(--auth-panel-bg)",
+              border: "1px solid var(--border-soft)",
+              borderRadius: 18,
+              padding: 18,
+            }}
+          >
+            <div style={{ fontSize: 20, fontWeight: 900 }}>Validation du livreur</div>
+            <div style={{ marginTop: 6, opacity: 0.74, fontSize: 13 }}>
+              Choisis la region et la date de fin de contrat de <strong>{approvalTarget.name}</strong>.
+              Le statut sera mis a <strong>actif</strong> jusqu'a l'expiration du contrat.
+            </div>
+
+            <div style={{ marginTop: 16, display: "grid", gap: 14 }}>
+              <div>
+                <div style={{ fontSize: 12, opacity: 0.75, marginBottom: 6 }}>Region assignee</div>
+                <select
+                  value={assignedRegion}
+                  onChange={(e) => setAssignedRegion(e.target.value)}
+                  style={selectStyle}
+                >
+                  {REGION_OPTIONS.map((region) => (
+                    <option key={region} value={region} style={{ background: "var(--auth-panel-bg)" }}>
+                      {region}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <div style={{ fontSize: 12, opacity: 0.75, marginBottom: 6 }}>Fin de contrat</div>
+                <input
+                  type="date"
+                  value={contractEndDate}
+                  min={TODAY_DATE}
+                  onChange={(e) => setContractEndDate(e.target.value)}
+                  style={selectStyle}
+                />
+              </div>
+            </div>
+
+            <div style={{ display: "flex", gap: 10, marginTop: 18, justifyContent: "flex-end" }}>
+              <button
+                type="button"
+                onClick={closeApproveModal}
+                style={{
+                  borderRadius: 12,
+                  padding: "10px 14px",
+                  border: "1px solid var(--border-strong)",
+                  background: "var(--surface-card)",
+                  color: "var(--text-primary)",
+                  cursor: savingApproval ? "not-allowed" : "pointer",
+                  fontWeight: 800,
+                  opacity: savingApproval ? 0.6 : 1,
+                }}
+              >
+                Annuler
+              </button>
+
+              <button
+                type="button"
+                disabled={savingApproval}
+                onClick={approveSelectedCourier}
+                style={{
+                  borderRadius: 12,
+                  padding: "10px 14px",
+                  border: "1px solid var(--success-border)",
+                  background: "var(--success-bg)",
+                  color: "var(--text-primary)",
+                  cursor: savingApproval ? "not-allowed" : "pointer",
+                  fontWeight: 800,
+                  opacity: savingApproval ? 0.7 : 1,
+                }}
+              >
+                {savingApproval ? "Validation..." : "Confirmer le livreur"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
+
